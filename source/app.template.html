@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f6f0">
-<title>BJT · 单词识别</title>
+<title>BJT · 商务日语</title>
 <style>
 :root{color-scheme:light;--page:#f5f6f0;--ink:#1b2b25;--muted:#53635a;--line:#d9e1d8;--green:#245843;--wash:#e9f2e9;--red:#a02d37;--red-wash:#fff0f0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
-button,input{font:inherit}
+button,input,select,textarea{font:inherit}
 button,a,label{-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible,.option:has(:focus-visible){outline:3px solid #478469;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.option:has(:focus-visible){outline:3px solid #478469;outline-offset:3px}
 [hidden]{display:none!important}
 .shell{width:min(100% - 40px,820px);margin-inline:auto}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .brand{font-size:17px;font-weight:750;letter-spacing:.07em}
-.dictation{color:var(--green);font-weight:650;text-decoration:none;padding:6px 0}
-.dictation:hover{text-decoration:underline;text-underline-offset:4px}
+.app-nav{display:flex;gap:4px;flex-wrap:wrap}
+.app-nav button,#settings-open{min-height:40px;padding:6px 10px;border-color:transparent;background:transparent;color:var(--muted);font-size:14px;white-space:nowrap}
+.app-nav button.active{background:var(--wash);color:var(--green)}
+.app-nav button:hover,#settings-open:hover{background:var(--wash);color:var(--green)}
 main{padding:32px 0 42px}
 .section-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 h1,h2,p{margin:0}
@@ -28,9 +30,10 @@ progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--green);border-radius:10px}
 progress::-moz-progress-bar{background:var(--green);border-radius:10px}
 .prompt{min-height:158px;padding:27px 20px;display:grid;align-content:center;gap:9px;text-align:center;background:var(--wash);border:1px solid #d8e7dc;border-radius:18px}
-.kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(30px,7vw,52px);line-height:1.2;overflow-wrap:anywhere;color:#194631}
+.prompt .kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(30px,7vw,52px);line-height:1.2;overflow-wrap:anywhere;color:#194631}
 .context{color:#385548;font-size:16px}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.dictation-fields{grid-template-columns:1fr;gap:12px}
 fieldset{min-width:0;margin:0;padding:0;border:0}
 legend{font-weight:700;margin-bottom:8px;padding:0}
 .choices{display:grid;gap:8px}
@@ -52,13 +55,94 @@ button:disabled{background:#e1e8e2;color:#53635a;cursor:default}
 .summary dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 36px;margin:22px 0}
 .summary dt{color:var(--muted);font-size:14px}
 .summary dd{margin:3px 0 0;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
-@media(max-width:570px){header{padding:16px 0}main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{gap:10px;margin-top:14px}}
+svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+body>svg{width:0;height:0}
+a{color:var(--green);text-underline-offset:3px}
+.toolbar,.segmented,.audio-controls,.answer-tools,.row,.list-controls,.list-summary,.pagination{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.toolbar{margin-bottom:12px}
+.toolbar #shuffle{margin-left:auto}
+.segmented{gap:3px;padding:3px;border-radius:10px;background:#e8ece5}
+.segmented button{min-height:36px;padding:4px 9px;background:transparent;color:var(--muted);font-size:13px}
+.segmented button.selected,.segmented button:hover{background:white;color:var(--green)}
+.select,.text-entry,.search input,.entry-note textarea,.modal input[type=text],.modal textarea{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);max-width:100%}
+.select{font-size:14px}
+.audio-controls{justify-content:center;min-height:54px}
+.listen{display:inline-flex;align-items:center;gap:8px}
+.listen.speaking{outline:3px solid #82b298;outline-offset:3px}
+.audio-caption,.tiny,.field-note{color:var(--muted);font-size:13px}
+.audio-caption{min-height:1.5em}
+.answer-field label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:8px;font-weight:700}
+.field-note{font-weight:400}
+.text-entry{width:100%}
+.hint-box,.answer{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
+.hint-box p:not(:empty){margin-top:10px}
+.answer-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
+.answer-tools{margin-top:14px;justify-content:space-between}
+.word{font-size:24px;font-weight:700;color:var(--ink)}
+.source-link,.entry .kana,.answer .kana{color:var(--muted);font-size:13px}
+.meaning{margin-top:5px}
+.status,.meaning-feedback,.banner{padding:9px 12px;margin:10px 0 0;border-radius:9px;font-size:14px}
+.status.ok,.meaning-feedback{background:var(--wash);color:var(--green)}
+.status.bad{background:var(--red-wash);color:var(--red)}
+.status.neutral,.banner{background:#fff3df;color:#784e17}
+.banner{margin:0 0 12px}
+.btn.soft,.btn:not(.primary),.favorite,.text-button,.icon-btn{background:white;color:var(--green);border-color:var(--line)}
+.btn.soft:hover:not(:disabled),.btn:not(.primary):hover:not(:disabled),.favorite:hover,.text-button:hover,.icon-btn:hover,.saved{background:#e4efe5;color:var(--green)}
+.btn:disabled,.icon-btn:disabled{opacity:.6}
+.text-button,.favorite{padding:5px 10px;font-size:14px}
+.icon-btn{min-width:40px;min-height:40px;padding:7px}
+.dictation-stats{display:flex;gap:10px 20px;flex-wrap:wrap;margin:20px 0 0;color:var(--muted);font-size:13px}
+.dictation-stats div{display:flex;gap:5px}
+.dictation-stats dd{margin:0;font-weight:700}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+.empty p,.summary p{margin:8px 0 14px}
+.summary-number{font-size:32px;font-weight:750;color:var(--green)}
+.list-controls,.list-summary{margin-bottom:14px}
+.list-summary{justify-content:space-between;color:var(--muted)}
+.search{flex:1 1 190px}
+.search input,.entry-note textarea{width:100%}
+#entries{border:1px solid var(--line);border-radius:12px;background:white}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 16px;overflow-wrap:anywhere}
+.entry:not(:last-child){border-bottom:1px solid var(--line)}
+.entry .word{font-size:19px}
+.entry-buttons{display:flex;flex-wrap:wrap;gap:4px}
+.entry-note{grid-column:1/-1}
+.entry-note textarea,.modal textarea{resize:vertical}
+.pagination{justify-content:center;margin-top:16px}
+.bottom-info{margin-top:16px;color:var(--muted);font-size:13px}
+.modal{width:min(100% - 32px,490px);max-height:90dvh;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);overflow:auto}
+.modal::backdrop{background:#1b2b2570}
+.modal-header,.switchline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal label{display:block;margin-top:12px;margin-bottom:5px;font-weight:650}
+.modal select,.modal input[type=text],.modal textarea{width:100%}
+.modal p{color:var(--muted);font-size:13px;margin:8px 0}
+.modal hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.switchline{margin:12px 0;font-size:14px}
+.switchline input{accent-color:var(--green);width:18px;height:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:9px;background:var(--green);color:white}
+@media(max-width:650px){.app-header{padding:12px 0 8px}.app-nav{order:1;width:100%}.app-nav button{flex:1;padding-inline:5px}}
+@media(max-width:570px){main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{flex-wrap:wrap;gap:8px;margin-top:14px}.actions button{padding-inline:12px}.toolbar #shuffle{margin-left:0}.entry{grid-template-columns:minmax(0,1fr) auto}.entry .meaning{grid-column:1;grid-row:2}.entry-buttons{grid-column:2;grid-row:1/3;justify-content:flex-end}}
 </style>
 </head>
-<body>
-<header class="shell"><span class="brand">BJT 商务日语</span><a class="dictation" href="__DICTATION_URL__">听写练习 <span aria-hidden="true">↗</span></a></header>
+<body data-source-pdf="__SOURCE_PDF__">
+__DICTATION_ICONS__
+<header class="shell app-header">
+  <span class="brand">BJT 商务日语</span>
+  <nav class="app-nav" aria-label="主导航">
+    <button type="button" class="active" data-view="recognition" aria-current="page">单词识别</button>
+    <button type="button" data-view="practice">听写练习</button>
+    <button type="button" data-view="library">全部词库</button>
+    <button type="button" data-view="notebook">收藏笔记</button>
+  </nav>
+  <button type="button" id="settings-open">学习设置</button>
+</header>
 <main class="shell">
-  <div class="section-heading"><h1>单词识别</h1><span class="count" id="count"></span></div>
+  <div class="section-heading">
+    <h1 id="page-title" tabindex="-1">单词识别</h1>
+    <span class="count" id="count"></span>
+    <span class="count" id="card-counter" hidden></span>
+  </div>
+  <section id="recognition-panel">
   <progress id="progress" aria-label="本轮答题进度"></progress>
   <form id="training">
     <section class="prompt" lang="ja" aria-labelledby="kana">
@@ -72,22 +156,89 @@ button:disabled{background:#e1e8e2;color:#53635a;cursor:default}
     <div class="actions">
       <p class="feedback" id="feedback" role="status"></p>
       <button id="submit" type="submit" disabled>确认答案</button>
-      <button id="next" type="button" hidden>下一题</button>
+      <button id="recognition-next" type="button" hidden>下一题</button>
     </div>
   </form>
-  <section id="summary" class="summary" hidden>
+  <section id="recognition-summary" class="summary" hidden>
     <h2 id="summary-heading" tabindex="-1">本轮完成</h2>
     <dl>
       <div><dt>两项全对</dt><dd id="total-score"></dd></div>
       <div><dt>日语单词</dt><dd id="word-score"></dd></div>
       <div><dt>中文意思</dt><dd id="meaning-score"></dd></div>
     </dl>
-    <button id="restart" type="button">再练一轮</button>
+    <button id="recognition-restart" type="button">再练一轮</button>
   </section>
+  </section>
+
+  <section id="practice" hidden>
+    <progress id="progress-fill" aria-label="本轮听写进度"></progress>
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="练习范围">
+        <button type="button" data-mode="all" class="selected">全部词汇</button>
+        <button type="button" data-mode="favorites">只练收藏</button>
+        <button type="button" data-mode="mistakes">复习错词</button>
+      </div>
+      <select id="practice-group" class="select" aria-label="练习分类"><option value="">所有分类</option></select>
+      <button type="button" class="text-button" id="shuffle">打乱顺序</button>
+    </div>
+    <div id="speech-warning" class="banner" role="status" hidden></div>
+    <div id="study-card">
+      <div class="prompt">
+        <div class="audio-controls">
+          <button type="button" class="listen" id="listen"><svg aria-hidden="true"><use href="#i-speaker"/></svg>播放单词</button>
+          <button type="button" id="slow-play" class="text-button">慢速播放</button>
+        </div>
+        <div class="audio-caption" id="audio-caption" role="status"></div>
+      </div>
+      <div class="answers dictation-fields">
+        <div class="answer-field">
+          <label for="spelling"><span>日语单词</span><span class="field-note" id="input-state"></span></label>
+          <input class="text-entry" id="spelling" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </div>
+        <div class="answer-field">
+          <label for="meaning-input"><span>中文意思</span><span class="field-note">选填</span></label>
+          <input class="text-entry" id="meaning-input" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn soft" id="forget">忘记了</button>
+        <button type="button" class="btn soft" id="hint">提示</button>
+        <button type="button" class="btn primary" id="complete">确认答案</button>
+      </div>
+      <div class="hint-box" id="hint-box" hidden>
+        <div class="row"><button type="button" class="text-button" id="hint-kana">查看假名</button><button type="button" class="text-button" id="hint-meaning">查看中文</button></div>
+        <p id="hint-text" aria-live="polite"></p>
+      </div>
+      <div id="result-status" role="status" hidden></div>
+      <div class="meaning-feedback" id="meaning-feedback" role="status" hidden></div>
+      <div class="answer" id="answer" hidden>
+        <div class="answer-row">
+          <div lang="ja"><div class="kana" id="answer-kana"></div><div class="word" id="answer-word"></div></div>
+          <button type="button" id="favorite-current" class="favorite" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg> <span>收藏</span></button>
+        </div>
+        <div class="meaning" id="answer-meaning"></div>
+        <div class="answer-tools"><a id="source-link" class="source-link" target="_blank" rel="noopener">核对原书</a><button type="button" id="next">下一个单词</button></div>
+      </div>
+    </div>
+    <div id="empty-practice" class="empty" hidden></div>
+    <div id="summary" class="summary" hidden></div>
+    <dl class="dictation-stats">
+      <div><dt>已完成</dt><dd><span id="done-count">0</span> / <span id="queue-count">0</span></dd></div>
+      <div><dt>独立拼写正确</dt><dd id="correct-count">0</dd></div>
+      <div><dt>待复习</dt><dd id="wrong-count">0</dd></div>
+      <div><dt>正确率</dt><dd id="accuracy">—</dd></div>
+    </dl>
+  </section>
+  __DICTATION_LIST__
 </main>
+__DICTATION_DIALOGS__
 <script id="vocabulary" type="application/json">__VOCABULARY__</script>
+<script id="dictation-script">
+__DICTATION_LOGIC__
+</script>
 <script>
 'use strict';
+{
 
 const byId = id => document.getElementById(id);
 const vocabulary = JSON.parse(byId('vocabulary').textContent);
@@ -194,9 +345,9 @@ function makeQuestion(entry) {
 
 const ROUND_SIZE = 10;
 const training = byId('training');
-const summary = byId('summary');
+const summary = byId('recognition-summary');
 const submit = byId('submit');
-const next = byId('next');
+const next = byId('recognition-next');
 let deck = [];
 let round = [];
 let index = 0;
@@ -313,8 +464,9 @@ next.addEventListener('click', () => {
   byId('summary-heading').focus();
 });
 
-byId('restart').addEventListener('click', () => startRound([], true));
+byId('recognition-restart').addEventListener('click', () => startRound([], true));
 startRound(['bjt-227-013', 'bjt-225-064', 'bjt-230-074'].map(id => wordsById.get(id)));
+}
 </script>
 </body>
 </html>

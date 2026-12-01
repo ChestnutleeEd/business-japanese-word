@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
-const html=fs.readFileSync('dist/dictation.html','utf8'),data=JSON.parse(html.match(/<script id="vocabulary" type="application\/json">([\s\S]*?)<\/script>/)[1]);
-const script=html.split('<script>').at(-1).split('</script>')[0],prefix=script.split("\n$$('[data-view]').forEach")[0];
+const html=fs.readFileSync('index.html','utf8'),data=JSON.parse(html.match(/<script id="vocabulary" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+const script=html.match(/<script id="dictation-script">([\s\S]*?)<\/script>/)[1],prefix=script.split("\n$$('[data-view]').forEach")[0];
 const ctx={document:{getElementById:()=>({textContent:JSON.stringify(data)})},localStorage:{getItem:()=>null},console,setTimeout,clearTimeout};vm.createContext(ctx);vm.runInContext(prefix,ctx);
 const run=s=>vm.runInContext(s,ctx);let count=0;const check=(s,e)=>{assert.equal(run(s),e,s);count++};
 check("normalize('ｶｲｼｬ')",'かいしゃ');check("normalize(' あ イ て ')",'あいて');
@@ -13,13 +13,13 @@ for(const expr of ['validateBackup({format:"wrong"})','validateBackup({...backup
 assert.equal(data.length,1500);assert.equal(new Set(data.map(w=>w.id)).size,1500);assert.equal(new Set(data.map(w=>w.page)).size,27);for(const w of data)for(const k of ['word','kana','meaning'])assert(w[k].trim());
 console.log(`${count} behavior checks passed; all 1500 records and 27 source pages validated.`);
 
-const recognition = fs.readFileSync('index.html', 'utf8');
-const webRecognition = fs.readFileSync('dist/index.html', 'utf8');
-assert.match(recognition, /href="standalone\/BJT单词听写笔记本\.html"/);
-assert.equal(webRecognition, recognition.replace('standalone/BJT单词听写笔记本.html', 'dictation.html'));
-assert.deepEqual(JSON.parse(recognition.match(/<script id="vocabulary" type="application\/json">([\s\S]*?)<\/script>/)[1]), data);
+const web = fs.readFileSync('dist/index.html', 'utf8');
+assert.equal(web, html.replace('data-source-pdf="dist/source.pdf"', 'data-source-pdf="source.pdf"'));
+assert.match(html, /data-view="practice">听写练习<\/button>/);
+assert.match(html, /<section id="practice" hidden>/);
+assert.deepEqual(data, JSON.parse(fs.readFileSync('dist/vocab.json', 'utf8')));
 
-const recognitionLogic = recognition.split('<script>').at(-1).split('\nconst ROUND_SIZE')[0];
+const recognitionLogic = html.split('<script>').at(-1).split('\nconst ROUND_SIZE')[0].replace(/\r?\n\{\r?\n/, '\n');
 vm.runInContext(`${recognitionLogic}
   for (const entry of questionPool) {
     const question = makeQuestion(entry);

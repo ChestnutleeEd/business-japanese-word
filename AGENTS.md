@@ -2,7 +2,8 @@
 
 这是已有 BJT 听写网站的迁移副本。先阅读 README.md。用户希望在另一台电脑继续开发；仅迁移文件不意味着新建网站或修改共享权限。
 
-- 单词识别源码为 source/recognition.template.html，听写源码为 source/index.template.html，共用 dist/vocab.json。修改后运行 python3 scripts/build.py，生成根目录和 dist 的入口，以及 dist/dictation.html 和 standalone/BJT单词听写笔记本.html。不要只改单文件产物。
+- 主应用及识别训练源码为 source/app.template.html，听写逻辑、词库界面和设置与旧听写页共用 source/index.template.html 中的 shared 区块。修改后运行 python3 scripts/build.py，生成根目录和 dist 的入口，以及 dist/dictation.html 和 standalone/BJT单词听写笔记本.html。不要只改单文件产物。
+- 界面保留必要的操作标签和反馈。避免重复说明，让布局传达用法。
 - 保留全部 1,500 个词条的 ID、27 页来源 PDF 和现有 localStorage 键 kotoba-bjt-v1。现有备份格式为 kotoba-bjt-backup/version 1，保持兼容。
 - 中文输入栏位于日语输入下方，选填，会自动保存，提交后核对参考释义。对不同措辞不可声称做了语义判错。
 - 无依赖的 HTML/CSS/JavaScript；Python 生成脚本仅用标准库。Node.js 只用于可选的 node checks.cjs。
