@@ -226,6 +226,10 @@ a{color:var(--green);text-underline-offset:3px}
 .modal select,.modal input[type=text],.modal textarea{width:100%}
 .modal p{color:var(--muted);font-size:13px;margin:8px 0}
 .modal hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+.btn.danger-outline{--button-text:var(--red);--button-border:#d8b6b2;--hover-bg:var(--red-wash);--hover-text:var(--red);--hover-border:#c7797f}
+.danger-confirm{--button-bg:var(--red);--hover-bg:#842630;--hover-border:#842630}
+#reset-progress .row{justify-content:flex-end;margin-top:14px}
+#reset-error{color:var(--red)}
 .switchline{margin:12px 0;font-size:14px}
 .switchline input{accent-color:var(--green);width:18px;height:18px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:9px;background:var(--green);color:white}
@@ -1057,6 +1061,11 @@ byId('recognition-restart').addEventListener('click', () => {
 });
 window.addEventListener('recognition-mistakes-changed', updateStudyTools);
 window.addEventListener('study-home-opened', updateStudyTools);
+window.addEventListener('study-progress-reset', () => {
+  deck = [...newWordOrder];
+  regularSession = null;
+  startPractice();
+});
 window.addEventListener('focus', updateStudyTools);
 window.setInterval(updateStudyTools, 60_000);
 startPractice();
