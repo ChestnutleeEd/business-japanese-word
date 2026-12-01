@@ -13,6 +13,13 @@ check('validateBackup({...backup,data:{...backup.data,recognitionMistakes:[BASE_
 for(const expr of ['validateBackup({format:"wrong"})','validateBackup({...backup,data:{...backup.data,favorites:["missing"]}})','validateBackup({...backup,data:{...backup.data,session:{queue:["missing"],index:0,results:[]}}})']){assert.throws(()=>run(expr));count++}
 assert.throws(()=>run('validateBackup({...backup,data:{...backup.data,recognitionMistakes:["missing"]}})'));count++;
 check('validateBackup({...backup,data:{...backup.data,recognitionSchedule:{[BASE_WORDS[0].id]:{step:1,dueDay:20000,updatedAt:100}}}}).recognitionSchedule[BASE_WORDS[0].id].step',1);
+check('validateBackup({...backup,data:{...backup.data,familiar:[BASE_WORDS[0].id]}}).familiar[0]',data[0].id);
+assert.throws(()=>run('validateBackup({...backup,data:{...backup.data,familiar:["missing"]}})'));count++;
+run('setFamiliarIds([BASE_WORDS[0].id, BASE_WORDS[0].id])');
+check('familiarIds.size',1);
+check('filteredDictationQueue(BASE_WORDS.slice(0,2).map(word=>word.id),0,false).join()',data[1].id);
+check('filteredDictationQueue(BASE_WORDS.slice(0,2).map(word=>word.id),0,true).length',2);
+check('(() => { const duplicate=[...familiarCanonical].find(([id, canonical])=>id!==canonical); setFamiliarIds([duplicate[0]]); return isFamiliar(duplicate[1]); })()',true);
 assert.throws(()=>run('validateBackup({...backup,data:{...backup.data,recognitionSchedule:{[BASE_WORDS[0].id]:{step:-1,dueDay:20000,updatedAt:100}}}})'));count++;
 run('state.recognitionSchedule[BASE_WORDS[0].id]={step:2,dueDay:20002,updatedAt:200};mergeRecognitionProgress({recognitionSchedule:{[BASE_WORDS[0].id]:{step:1,dueDay:20000,updatedAt:100}}})');
 check('state.recognitionSchedule[BASE_WORDS[0].id].step',2);
@@ -20,7 +27,11 @@ assert.equal(data.length,1500);assert.equal(new Set(data.map(w=>w.id)).size,1500
 console.log(`${count} behavior checks passed; all 1500 records and 27 source pages validated.`);
 
 const web = fs.readFileSync('dist/index.html', 'utf8');
-assert.equal(web, html.replace('data-source-pdf="dist/source.pdf"', 'data-source-pdf="source.pdf"'));
+assert.equal(web, html.replace('data-source-pdf="dist/source.pdf"', 'data-source-pdf="source.pdf"')
+  .replace("url('dist/assets/learning-desk.webp')", "url('assets/learning-desk.webp')")
+  .replace("url('dist/assets/review-flashcards.webp')", "url('assets/review-flashcards.webp')"));
+assert(fs.existsSync('dist/assets/learning-desk.webp'));
+assert(fs.existsSync('dist/assets/review-flashcards.webp'));
 assert.match(html, /data-view="practice">听写练习<\/button>/);
 assert.match(html, /<section id="practice" hidden>/);
 assert.match(html, /data-view="home" aria-current="page"/);
@@ -38,6 +49,15 @@ vm.runInContext(`${recognitionLogic}
   const missed = nextReview(secondReview, false, 20003, 300);
   assert.equal(missed.dueDay, 20003);
   assert.equal(nextReview(missed, true, 20003, 400).dueDay, 20004);
+  const payment = wordsById.get('bjt-227-013');
+  const approval = wordsById.get('bjt-227-014');
+  const filtered = makeQuestion(payment, new Set([approval.id]));
+  assert(!filtered.wordOptions.includes(approval));
+  assert(!filtered.meanings.includes(approval.meaning));
+  assert.equal(filtered.context, '');
+  const onlyPayment = makeQuestion(payment, new Set(questionPool.filter(entry => entry !== payment).map(entry => entry.id)));
+  assert.equal(onlyPayment.wordOptions.length, 1);
+  assert.equal(onlyPayment.meanings.length, 1);
   const duplicate = vocabulary.find(entry => canonicalById.get(entry.id).id !== entry.id);
   const canonical = canonicalById.get(duplicate.id);
   const studied = studiedWordTimes({[canonical.id]: {updatedAt: 100}}, {

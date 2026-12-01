@@ -3,75 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f4f6f1">
+<meta name="theme-color" content="#112942">
 <title>BJT · 商务日语</title>
 <style>
 :root{
   color-scheme:light;
-  --page:#f4f6f1;--ink:#192e25;--muted:#53635a;--line:#d9e1d8;
-  --green:#245843;--green-hover:#1b4534;--wash:#e9f2e9;
-  --hover-surface:#edf3ed;--hover-line:#b8c9bd;
-  --selected-surface:#e0ece1;--selected-hover:#d4e5d7;--selected-line:#57856c;
-  --focus:#3b7459;--red:#a02d37;--red-wash:#fff0f0;--shadow:0 12px 34px #2344340d;
+  --page:#edf4fb;--surface:#fcfdff;--ink:#132840;--muted:#465d75;--line:#d0dfef;
+  --navy:#112942;--primary:#24476e;--primary-hover:#193856;--wash:#e9f2fb;
+  --hover-surface:#edf4fc;--hover-line:#a5bbd2;
+  --selected-surface:#e1edfa;--selected-hover:#d5e6f8;--selected-line:#52779d;
+  --accent:#a04665;--accent-hover:#823450;--accent-wash:#f9e9ef;--accent-line:#ebc2d1;
+  --focus:#366ba0;--red:#a02b4a;--red-hover:#85223d;--red-wash:#fcecf1;--red-line:#d58da3;
+  --success:#20584d;--success-wash:#e6f3ef;--success-line:#75a196;
+  --shadow:0 12px 32px #1b345b0c;
 }
 html{scroll-padding-top:96px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;background:linear-gradient(180deg,#e7f0fa 0,transparent 390px),var(--page);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;min-height:100dvh}
 button,input,select,textarea{font:inherit}
 button,a,label{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.option:has(:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
 [hidden]{display:none!important}
 .shell{width:min(100% - 40px,1560px);margin-inline:auto}
-.app-bar{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);transition:background-color 180ms ease-out,box-shadow 180ms ease-out}
-.app-bar.compact{background:#f4f6f1e8;backdrop-filter:blur(12px);box-shadow:0 4px 18px #23443412}
+.app-bar{--focus:#f0b4c6;position:sticky;top:0;z-index:5;background:var(--navy);color:#f4f8fd;border-bottom:1px solid #2e4966;box-shadow:0 4px 16px #12294420;transition:background-color 180ms ease-out,box-shadow 180ms ease-out}
+.app-bar.compact{background:#112942f5;backdrop-filter:blur(12px);box-shadow:0 6px 22px #12294430}
 .app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;transition:padding 180ms ease-out}
 .app-bar.compact .app-header{padding-block:6px}
-.brand{font-size:17px;font-weight:750;letter-spacing:.07em}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:750;letter-spacing:.06em;white-space:nowrap}
+.brand strong{padding:4px 7px;border:1px solid #59728e;border-radius:7px;background:#25415e;color:#f2f7fd;font-size:12px;line-height:1.3;letter-spacing:.13em}
 .app-nav{display:flex;gap:4px;flex-wrap:wrap}
 .app-nav button,#settings-open{
-  --button-bg:transparent;--button-text:var(--muted);
-  --hover-bg:var(--hover-surface);--hover-text:var(--ink);--hover-border:var(--line);
+  --button-bg:transparent;--button-text:#d6e5f5;
+  --hover-bg:#274462;--hover-text:#fff;--hover-border:#4a6582;
   min-height:40px;padding:6px 10px;font-size:14px;white-space:nowrap;
 }
 .app-nav button.active{
-  --button-bg:var(--selected-surface);--button-text:var(--green-hover);
-  --hover-bg:var(--selected-hover);--hover-text:var(--green-hover);--hover-border:var(--hover-line);
+  --button-bg:#304d6b;--button-text:#fff;--button-border:#526e8b;
+  --hover-bg:#3a5877;--hover-text:#fff;--hover-border:#7791aa;
 }
 main{padding:clamp(28px,5vh,54px) 0 46px}
 .section-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 h1,h2,p{margin:0}
 :is(h1,h2)[tabindex="-1"]:focus{outline:none}
-h1{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.035em}
-.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:20px}
-.home-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:clamp(258px,40svh,420px);padding:clamp(23px,3.5vw,48px);border:1px solid #ccddcd;border-radius:24px;background:linear-gradient(140deg,#e3efe3 12%,#f0f6ee);box-shadow:var(--shadow)}
-.home-card-review{background:linear-gradient(145deg,#f4ebd8 12%,#fbf7ef);border-color:#e8dbc2}
-.home-card h2{font-size:clamp(22px,3vw,32px);font-weight:750;letter-spacing:-.025em}
+h1{font-size:clamp(29px,3.15vw,42px);font-weight:780;letter-spacing:-.045em}
+.count{padding:4px 11px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);margin-top:20px}
+.home-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:clamp(275px,41svh,440px);padding:clamp(23px,3.5vw,48px);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow)}
+.home-card::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--card-overlay)}
+.home-card-new{
+  --card-overlay:linear-gradient(90deg,#ebf4fd 0%,#ebf4fdf5 23%,#ebf4fd85 49%,#ebf4fd00 68%);
+  background:#e7f1fc url('__STUDY_ART__') center right/cover no-repeat;
+}
+.home-card-review{
+  --card-overlay:linear-gradient(90deg,#fbf1f6 0%,#fbf1f6f7 39%,#fbf1f6bd 58%,#fbf1f638 100%);
+  background:#f7e9ef url('__REVIEW_ART__') center right/cover no-repeat;
+  border-color:var(--accent-line);
+}
+.home-card h2{font-size:clamp(22px,3vw,32px);font-weight:750;letter-spacing:-.03em}
 .home-metrics{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;color:var(--muted);font-size:15px}
-.home-metrics strong{color:var(--green);font-size:clamp(42px,6vw,76px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
-.home-card-review .home-metrics strong{color:#705731}
+.home-metrics strong{margin-inline-end:6px;color:var(--primary);font-size:clamp(42px,6vw,76px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+.home-card-review .home-metrics strong{color:var(--accent)}
+.home-card-review button{--button-bg:var(--accent);--hover-bg:var(--accent-hover);--hover-border:var(--accent-hover)}
 .home-card button{min-width:124px;display:inline-flex;align-items:center;justify-content:space-between;gap:13px}
-.home-progress{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px 24px;min-height:152px;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.home-progress{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:13px 24px;min-height:146px;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:17px;background:var(--surface);box-shadow:var(--shadow)}
 .home-progress h2{font-size:19px;letter-spacing:-.015em}
 .home-progress .progress-label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
 .home-progress .progress-label p{color:var(--muted);font-size:14px}
 .home-progress .progress-label strong{color:var(--ink);font-variant-numeric:tabular-nums}
-.home-progress progress{height:8px;margin:11px 0 0}
+.home-progress progress{--progress-fill:var(--accent);height:8px;margin:11px 0 0}
+.home-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:570px){
   .home-grid{grid-template-columns:1fr;margin-top:14px}
-  .home-card{min-height:166px;gap:11px;border-radius:18px}
+  .home-card{min-height:192px;gap:11px;border-radius:18px}
+  .home-card-new{--card-overlay:linear-gradient(90deg,#ebf4fd 0%,#ebf4fdf7 38%,#ebf4fdd9 54%,#ebf4fd27 81%,#ebf4fd00 100%)}
+  .home-card-review{--card-overlay:linear-gradient(90deg,#fbf1f6 0%,#fbf1f6fb 46%,#fbf1f6d9 64%,#fbf1f647 100%)}
   .home-progress{min-height:0;grid-template-columns:minmax(0,1fr);border-radius:16px}
   .home-progress button{justify-self:start}
 }
-progress{display:block;width:100%;height:5px;margin-bottom:20px;border:0;border-radius:10px;overflow:hidden;appearance:none;accent-color:var(--green);background:var(--line)}
+progress{display:block;width:100%;height:5px;margin-bottom:20px;border:0;border-radius:10px;overflow:hidden;appearance:none;accent-color:var(--primary);background:var(--line)}
 progress::-webkit-progress-bar{background:var(--line)}
-progress::-webkit-progress-value{background:var(--green);border-radius:10px;transition:width 240ms ease-out}
-progress::-moz-progress-bar{background:var(--green);border-radius:10px;transition:width 240ms ease-out}
-.prompt{min-height:clamp(160px,24svh,238px);padding:30px 20px;display:grid;align-content:center;gap:10px;text-align:center;background:linear-gradient(145deg,#e1eee4,#edf5ec);border:1px solid #d3e4d6;border-radius:22px;box-shadow:var(--shadow)}
-.prompt .kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(30px,7vw,52px);line-height:1.2;overflow-wrap:anywhere;color:#194631}
-.context{color:#385548;font-size:16px}
+progress::-webkit-progress-value{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
+progress::-moz-progress-bar{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
+.prompt{--focus:#edb6cc;min-height:clamp(160px,24svh,238px);padding:30px 20px;display:grid;align-content:center;gap:10px;text-align:center;color:#f4f8ff;background:radial-gradient(ellipse at top right,#355979 0%,transparent 67%),linear-gradient(135deg,var(--navy),#213d5b);border:1px solid #244462;border-radius:19px;box-shadow:0 12px 29px #172f502e}
+.prompt .kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(33px,7vw,56px);line-height:1.2;overflow-wrap:anywhere;color:inherit}
+.context{color:#d9e7f7;font-size:16px}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
 .dictation-fields{grid-template-columns:1fr;gap:12px}
+#study-card .dictation-fields{padding:clamp(14px,2vw,24px);border:1px solid var(--line);border-radius:15px;background:var(--surface)}
 fieldset{min-width:0;margin:0;padding:0;border:0}
 legend{font-weight:700;margin-bottom:8px;padding:0}
 .choices{display:grid;gap:8px}
@@ -82,43 +100,44 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .option{display:flex;align-items:center;gap:10px;min-height:clamp(48px,6svh,56px);padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;overflow-wrap:anywhere;transition:background-color 150ms ease-out,border-color 150ms ease-out,box-shadow 150ms ease-out,transform 150ms ease-out}
 .option:has(:checked){border-color:var(--selected-line);background:var(--selected-surface)}
 .option:has(:disabled){cursor:default}
-.option input{flex:none;accent-color:var(--green);width:16px;height:16px;margin:0}
+.option input{flex:none;accent-color:var(--primary);width:16px;height:16px;margin:0}
 .option-copy,.option-details{display:flex;align-items:baseline;flex-wrap:wrap;min-width:0;gap:2px 10px}
 .option-details{color:var(--muted);font-size:13px}
-.option[data-result="correct"]{border-color:#62987a;background:var(--wash);color:#194631}
-.option[data-result="incorrect"]{border-color:#c7797f;background:var(--red-wash);color:var(--red)}
+.option[data-result="correct"]{border-color:var(--success-line);background:var(--success-wash);color:var(--success)}
+.option[data-result="incorrect"]{border-color:var(--red-line);background:var(--red-wash);color:var(--red)}
 .mark{margin-left:auto;flex:none;font-weight:750}
 .actions{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:20px}
-.feedback{flex:1;color:var(--green);font-weight:650}
+.feedback{flex:1;color:var(--success);font-weight:650}
 .feedback[data-result="incorrect"]{color:var(--red)}
 button{
   min-height:44px;padding:8px 19px;border:1px solid var(--button-border,transparent);border-radius:10px;
-  background:var(--button-bg,var(--green));color:var(--button-text,#fff);font-weight:700;cursor:pointer;
+  background:var(--button-bg,var(--primary));color:var(--button-text,#fff);font-weight:700;cursor:pointer;
   transition:background-color 150ms ease-out,border-color 150ms ease-out,color 150ms ease-out,box-shadow 150ms ease-out,transform 150ms ease-out;
 }
-button:disabled{background:#e1e8e2;color:var(--muted);border-color:var(--line);cursor:default}
-.summary{border:1px solid #d8e7dc;border-radius:18px;background:var(--wash);text-align:center;padding:40px 20px}
+button:disabled{background:#dee7f1;color:var(--muted);border-color:var(--line);cursor:default}
+.summary{border:1px solid var(--line);border-radius:17px;background:linear-gradient(135deg,var(--surface),var(--wash));text-align:center;padding:40px 20px}
 .summary h2{font-size:26px}
 .summary dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 36px;margin:22px 0}
 .summary dt{color:var(--muted);font-size:14px}
 .summary dd{margin:3px 0 0;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
 .recognition-layout{display:grid;gap:18px}
 .recognition-main,.recognition-companion{min-width:0}
-.study-tools{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.study-tools{display:flex;flex-wrap:wrap;gap:8px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .study-tools button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
-.study-tools .primary-tool{--button-border:var(--green)}
+.study-tools .primary-tool{--button-border:var(--primary)}
 .study-tools .text-button{--button-text:var(--ink)}
-.study-tools button:disabled{background:#f1f3ee}
+.study-tools button:disabled{background:#e8eff7}
 .tool-count{font-variant-numeric:tabular-nums;color:inherit}
-.scene-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.scene-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:11px;background:var(--wash)}
 .scene-controls label{font-size:14px;font-weight:650}
 .scene-controls select{flex:1;min-width:0}
 .recognition-companion{margin-top:15px;display:grid;gap:12px;align-content:start}
-.study-card{border:1px solid var(--line);border-radius:15px;background:#fff;padding:16px 18px;box-shadow:var(--shadow)}
+.study-card{border:1px solid var(--line);border-radius:15px;background:var(--surface);padding:16px 18px;box-shadow:var(--shadow)}
+#usage-panel{border-top:3px solid var(--accent-line)}
 .study-card h2{font-size:16px}
 .study-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
 .study-score dt{font-size:12px;color:var(--muted)}
-.study-score dd{margin:0;font-size:20px;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
+.study-score dd{margin:0;font-size:20px;font-weight:750;color:var(--primary);font-variant-numeric:tabular-nums}
 .usage-list{list-style:none;margin:0;padding:0;overflow-wrap:anywhere}
 .usage-list li{padding:9px 0;border-bottom:1px solid var(--line)}
 .usage-list li:last-child{border-bottom:0;padding-bottom:0}
@@ -129,7 +148,7 @@ button:disabled{background:#e1e8e2;color:var(--muted);border-color:var(--line);c
 .usage-list .origin-link{margin-top:2px}
 .reference-card{padding-block:10px}
 .usage-jump{justify-self:start}
-.back-top{position:fixed;z-index:4;right:clamp(16px,3vw,42px);bottom:clamp(14px,3vh,36px);display:grid;place-items:center;width:46px;min-height:46px;padding:0;box-shadow:0 6px 20px #2344341b}
+.back-top{position:fixed;z-index:4;right:clamp(16px,3vw,42px);bottom:clamp(14px,3vh,36px);display:grid;place-items:center;width:46px;min-height:46px;padding:0;box-shadow:0 6px 20px #182f501f}
 @media(min-width:1080px){
   .shell{width:min(100% - 64px,1560px)}
   .recognition-layout{grid-template-columns:clamp(180px,15vw,235px) minmax(0,1fr);gap:22px;align-items:start}
@@ -145,39 +164,42 @@ button:disabled{background:#e1e8e2;color:var(--muted);border-color:var(--line);c
   #practice{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,23vw,340px);column-gap:22px;align-items:start}
   #practice>progress,#practice>.toolbar,#practice>.banner{grid-column:1/-1}
   #study-card,#empty-practice,#summary{grid-column:1;grid-row:4}
-  #practice .dictation-stats{grid-column:2;grid-row:4;margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:white;display:grid}
-  #practice .dictation-stats div{justify-content:space-between}
+  #practice .dictation-stats{grid-column:2;grid-row:4;margin:0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  #practice .dictation-stats div{flex-direction:column;gap:3px}
+  #practice .dictation-stats dd{font-size:clamp(17px,1.6vw,25px);color:var(--primary);font-variant-numeric:tabular-nums}
 }
+@media(min-width:1080px) and (min-height:620px){.study-tools{position:sticky;top:72px}}
 .mistake-list{list-style:none;padding:0;margin:12px 0;max-height:44dvh;overflow:auto}
 .mistake-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .mistake-list small{display:block;color:var(--muted)}
 .mistake-actions{justify-content:flex-end}
 svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body>svg{width:0;height:0}
-a{color:var(--green);text-underline-offset:3px}
+a{color:var(--primary);text-underline-offset:3px}
 .toolbar,.segmented,.audio-controls,.answer-tools,.row,.list-controls,.list-summary,.pagination{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .toolbar{margin-bottom:12px}
 .toolbar #shuffle{margin-left:auto}
-.segmented{gap:3px;padding:3px;border-radius:10px;background:#e8ece5}
+.segmented{gap:3px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#e3eef9}
 .segmented button{
   --button-bg:transparent;--button-text:var(--muted);
   --hover-bg:var(--hover-surface);--hover-text:var(--ink);--hover-border:var(--line);
   min-height:36px;padding:4px 9px;font-size:13px;
 }
 .segmented button.selected{
-  --button-bg:#fff;--button-text:var(--green-hover);
-  --hover-bg:var(--selected-hover);--hover-text:var(--green-hover);--hover-border:var(--hover-line);
+  --button-bg:#fff;--button-text:var(--primary-hover);
+  --hover-bg:var(--selected-hover);--hover-text:var(--primary-hover);--hover-border:var(--hover-line);
 }
 .select,.text-entry,.search input,.entry-note textarea,.modal input[type=text],.modal textarea{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);max-width:100%}
 .select{font-size:14px}
 .audio-controls{justify-content:center;min-height:54px}
-.listen{display:inline-flex;align-items:center;gap:8px}
-.listen.speaking{--button-bg:var(--green-hover);outline:3px solid var(--focus);outline-offset:3px}
+.listen{display:inline-flex;align-items:center;gap:9px;min-height:52px;--button-bg:#eef5ff;--button-text:var(--navy);--hover-bg:#dceaf8;--hover-text:var(--navy);--hover-border:#b7cee6}
+.listen.speaking{--button-bg:#dceaf8;outline:3px solid #ecafc3;outline-offset:3px}
 .audio-caption,.tiny,.field-note{color:var(--muted);font-size:13px}
-.audio-caption{min-height:1.5em}
+.audio-caption{min-height:1.5em;color:#d9e7f7}
+.prompt #slow-play{--button-bg:#2b4767;--button-text:#eef5fe;--button-border:#587391;--hover-bg:#3b5a7b;--hover-text:#fff;--hover-border:#83a0bc}
 .answer-field label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:8px;font-weight:700}
 .field-note{font-weight:400}
-.text-entry{width:100%}
+.text-entry{width:100%;min-height:50px;background:var(--surface)}
 .hint-box,.answer{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--wash)}
 .hint-box p:not(:empty){margin-top:10px}
 .answer-row{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
@@ -186,17 +208,22 @@ a{color:var(--green);text-underline-offset:3px}
 .source-link,.entry .kana,.answer .kana{color:var(--muted);font-size:13px}
 .meaning{margin-top:5px}
 .status,.meaning-feedback,.banner{padding:9px 12px;margin:10px 0 0;border-radius:9px;font-size:14px}
-.status.ok,.meaning-feedback{background:var(--wash);color:var(--green)}
+.status.ok{background:var(--success-wash);color:var(--success)}
+.meaning-feedback{background:var(--wash);color:var(--primary)}
 .status.bad{background:var(--red-wash);color:var(--red)}
-.status.neutral,.banner{background:#fff3df;color:#784e17}
+.status.neutral,.banner{background:#fbf1e4;color:#71481e}
 .banner{margin:0 0 12px}
 .btn.soft,.btn:not(.primary),.favorite,.text-button,.icon-btn,.back-top{
-  --button-bg:#fff;--button-text:var(--green);--button-border:var(--line);
+  --button-bg:#fff;--button-text:var(--primary);--button-border:var(--line);
   --hover-bg:var(--hover-surface);--hover-text:var(--ink);--hover-border:var(--hover-line);
 }
 .favorite.saved,.icon-btn.saved{
-  --button-bg:var(--selected-surface);--button-text:var(--green-hover);--button-border:var(--hover-line);
-  --hover-bg:var(--selected-hover);--hover-text:var(--green-hover);--hover-border:var(--selected-line);
+  --button-bg:var(--selected-surface);--button-text:var(--primary-hover);--button-border:var(--hover-line);
+  --hover-bg:var(--selected-hover);--hover-text:var(--primary-hover);--hover-border:var(--selected-line);
+}
+:is(#recognition-familiar,#dictation-familiar)[aria-pressed="true"]{
+  --button-bg:var(--selected-surface);--button-text:var(--primary-hover);--button-border:var(--hover-line);
+  --hover-bg:var(--selected-hover);--hover-text:var(--primary-hover);--hover-border:var(--selected-line);
 }
 .text-button,.favorite{padding:5px 10px;font-size:14px}
 .icon-btn{min-width:40px;min-height:40px;padding:7px}
@@ -205,47 +232,80 @@ a{color:var(--green);text-underline-offset:3px}
 .dictation-stats dd{margin:0;font-weight:700}
 .empty{padding:28px 12px;text-align:center;color:var(--muted)}
 .empty p,.summary p{margin:8px 0 14px}
-.summary-number{font-size:32px;font-weight:750;color:var(--green)}
+.summary-number{font-size:32px;font-weight:750;color:var(--primary)}
 .list-controls,.list-summary{margin-bottom:14px}
+.list-controls{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
 .list-summary{justify-content:space-between;color:var(--muted)}
 .search{flex:1 1 190px}
 .search input,.entry-note textarea{width:100%}
-#entries{border:1px solid var(--line);border-radius:12px;background:white}
-.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 16px;overflow-wrap:anywhere}
-.entry:not(:last-child){border-bottom:1px solid var(--line)}
+#entries{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-content:start;align-items:start;min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.entry .meaning{grid-column:1/-1;grid-row:2;margin:0;color:var(--ink)}
+.entry-buttons{grid-column:2;grid-row:1}
+#entries>.empty{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+@media(min-width:900px){#entries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .entry .word{font-size:19px}
 .entry-buttons{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:570px){.entry-buttons:has(.familiar-restore){max-width:134px}}
 .entry-note{grid-column:1/-1}
 .entry-note textarea,.modal textarea{resize:vertical}
 .pagination{justify-content:center;margin-top:16px}
 .bottom-info{margin-top:16px;color:var(--muted);font-size:13px}
-.modal{width:min(100% - 32px,490px);max-height:90dvh;border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);overflow:auto}
-.modal::backdrop{background:#1b2b2570}
+.modal{width:min(100% - 32px,490px);max-height:90dvh;border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface);color:var(--ink);box-shadow:0 24px 65px #1024403b;overflow:auto}
+.modal::backdrop{background:#1024408c}
 .modal-header,.switchline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .modal label{display:block;margin-top:12px;margin-bottom:5px;font-weight:650}
 .modal select,.modal input[type=text],.modal textarea{width:100%}
 .modal p{color:var(--muted);font-size:13px;margin:8px 0}
 .modal hr{border:0;border-top:1px solid var(--line);margin:15px 0}
-.btn.danger-outline{--button-text:var(--red);--button-border:#d8b6b2;--hover-bg:var(--red-wash);--hover-text:var(--red);--hover-border:#c7797f}
-.danger-confirm{--button-bg:var(--red);--hover-bg:#842630;--hover-border:#842630}
+.btn.danger-outline{--button-text:var(--red);--button-border:var(--red-line);--hover-bg:var(--red-wash);--hover-text:var(--red);--hover-border:var(--red-line)}
+.danger-confirm{--button-bg:var(--red);--hover-bg:var(--red-hover);--hover-border:var(--red-hover)}
 #reset-progress .row{justify-content:flex-end;margin-top:14px}
 #reset-error{color:var(--red)}
 .switchline{margin:12px 0;font-size:14px}
-.switchline input{accent-color:var(--green);width:18px;height:18px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:9px;background:var(--green);color:white}
+.switchline input{accent-color:var(--primary);width:18px;height:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:9px;background:var(--primary);color:white}
 .spotlight{position:relative;isolation:isolate;overflow:hidden}
-.spotlight::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle 240px at var(--spot-x,50%) var(--spot-y,50%),#fff9,transparent);transition:opacity 150ms ease-out}
+.spotlight::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(circle 240px at var(--spot-x,50%) var(--spot-y,50%),#fff8,transparent);transition:opacity 150ms ease-out}
+.prompt.spotlight::before{background:radial-gradient(circle 240px at var(--spot-x,50%) var(--spot-y,50%),#b8d9fb47,transparent)}
 @media(hover:hover) and (pointer:fine){
-  button:hover:not(:disabled){background:var(--hover-bg,var(--green-hover));color:var(--hover-text,#fff);border-color:var(--hover-border,var(--green-hover))}
-  button:is(.action-primary,.text-button,.btn,.favorite,.icon-btn,.back-top):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 13px #23443420}
+  button:hover:not(:disabled){background:var(--hover-bg,var(--primary-hover));color:var(--hover-text,#fff);border-color:var(--hover-border,var(--primary-hover))}
+  button:is(.action-primary,.text-button,.btn,.favorite,.icon-btn,.back-top):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 13px #1b345b23}
   button:is(.action-primary,.text-button,.btn,.favorite,.icon-btn,.back-top):active:not(:disabled){transform:translateY(0);box-shadow:none}
-  .option:hover:not(:has(:disabled)){transform:translateY(-2px);border-color:var(--hover-line);background:var(--hover-surface);box-shadow:0 4px 12px #23443418}
+  .option:hover:not(:has(:disabled)){transform:translateY(-2px);border-color:var(--hover-line);background:var(--hover-surface);box-shadow:0 4px 12px #1b345b19}
   .option:has(:checked):hover:not(:has(:disabled)){border-color:var(--selected-line);background:var(--selected-hover)}
   .spotlight.has-pointer::before{opacity:.4}
 }
 @media(max-width:650px){html{scroll-padding-top:112px}.app-header{padding:12px 0 8px}.app-nav{order:1;width:100%}.app-nav button{flex:1;padding-inline:5px}}
 @media(max-width:400px){.app-nav button{font-size:13px;padding-inline:2px}}
-@media(max-width:570px){main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{flex-wrap:wrap;gap:8px;margin-top:14px}.actions button{padding-inline:12px}.toolbar #shuffle{margin-left:0}.entry{grid-template-columns:minmax(0,1fr) auto}.entry .meaning{grid-column:1;grid-row:2}.entry-buttons{grid-column:2;grid-row:1/3;justify-content:flex-end}}
+@media(max-width:570px){main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{flex-wrap:wrap;gap:8px;margin-top:14px}.actions button{padding-inline:12px}.toolbar #shuffle{margin-left:0}.entry{padding:12px 14px}.entry-buttons{justify-content:flex-end}}
+@media(min-width:1080px) and (min-height:760px){
+  body{display:flex;flex-direction:column;min-height:min(100svh,1140px)}
+  main{display:flex;flex:1;flex-direction:column;padding-block:clamp(30px,4.4svh,48px) clamp(24px,3.8svh,42px)}
+  main:has(.home-grid:not([hidden])){justify-content:center}
+  .home-grid{flex:1;max-block-size:710px;grid-template-rows:minmax(min-content,1fr) auto}
+  #recognition-panel,.recognition-main{display:flex;flex:1;flex-direction:column}
+  .recognition-layout{flex:1;align-items:stretch}
+  .study-tools{align-self:start}
+  .recognition-form{flex:1;grid-template-rows:minmax(min-content,1fr) auto auto}
+  .recognition-form>.prompt{align-self:stretch}
+  #recognition-summary{display:grid;flex:1;align-content:center;justify-items:center}
+  #practice{flex:1;grid-template-rows:auto auto auto minmax(min-content,1fr)}
+  #study-card{display:flex;align-self:stretch;flex-direction:column}
+  #study-card>.prompt{flex:1;max-block-size:clamp(216px,29svh,300px)}
+  #study-card>.dictation-fields{flex:1;align-content:center;gap:16px}
+  #empty-practice,#summary{align-self:center}
+  .list-section{display:flex;flex:1;flex-direction:column}
+  #entries:not(:has(>.entry:nth-child(3))){flex:1;align-content:center;padding-block:24px}
+  #entries>:is(.entry,.empty):only-child{grid-column:1/-1;width:min(100%,760px);justify-self:center}
+  #entries>.empty{padding:clamp(32px,7svh,76px) 20px}
+  .entry-note textarea{min-height:clamp(100px,14svh,148px)}
+  #entries>.entry:only-child:has(.entry-note){width:min(100%,980px);grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:24px;padding:24px}
+  #entries>.entry:only-child:has(.entry-note) .meaning{grid-column:1;grid-row:2}
+  #entries>.entry:only-child:has(.entry-note) .entry-buttons{grid-column:1;grid-row:3}
+  #entries>.entry:only-child .entry-note{grid-column:2;grid-row:1/4}
+  #entries>.entry:only-child .entry-note textarea{min-height:clamp(170px,25svh,260px)}
+}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   progress::-webkit-progress-value{transition:none}
@@ -259,7 +319,7 @@ a{color:var(--green);text-underline-offset:3px}
 __DICTATION_ICONS__
 <header class="app-bar">
 <div class="shell app-header">
-  <span class="brand">BJT 商务日语</span>
+  <span class="brand"><strong>BJT</strong> <span>商务日语</span></span>
   <nav class="app-nav" aria-label="主导航">
     <button type="button" class="active" data-view="home" aria-current="page">首页</button>
     <button type="button" data-view="recognition">单词识别</button>
@@ -277,7 +337,7 @@ __DICTATION_ICONS__
     <span class="count" id="card-counter" hidden></span>
   </div>
   <section id="home-panel" class="home-grid" aria-label="学习方式">
-    <section class="home-card spotlight" aria-labelledby="home-new-heading" data-reveal>
+    <section class="home-card home-card-new spotlight" aria-labelledby="home-new-heading" data-reveal>
       <h2 id="home-new-heading">学习新单词</h2>
       <p class="home-metrics"><span><strong id="home-new-count">0</strong> 个未学</span></p>
       <button type="button" class="action-primary" id="home-start-new" disabled>开始学习 <span aria-hidden="true">→</span></button>
@@ -295,13 +355,17 @@ __DICTATION_ICONS__
         </div>
         <progress id="home-progress-meter" aria-labelledby="home-progress-heading"></progress>
       </div>
-      <button type="button" class="text-button" id="home-mistakes" aria-haspopup="dialog">错题本 <span id="home-mistake-count">0</span></button>
+      <div class="home-shortcuts">
+        <button type="button" class="text-button" id="home-mistakes" aria-haspopup="dialog">错题本 <span id="home-mistake-count">0</span></button>
+        <button type="button" class="text-button" id="home-familiar">已熟悉 <span id="home-familiar-count">0</span></button>
+      </div>
     </section>
   </section>
   <section id="recognition-panel" hidden>
   <div class="recognition-layout">
   <aside class="study-tools" aria-label="识别练习工具">
     <button type="button" class="primary-tool" id="review-today" disabled>今日复习 <span class="tool-count" id="today-count">0</span></button>
+    <button type="button" class="text-button" id="recognition-familiar" aria-pressed="false" disabled>标为已熟悉</button>
     <button type="button" class="text-button" id="mistake-book-open" aria-haspopup="dialog">错题本 <span class="tool-count" id="mistake-count">0</span></button>
     <button type="button" class="text-button" id="review-mistakes" disabled>复习错题</button>
     <div class="scene-controls">
@@ -345,6 +409,11 @@ __DICTATION_ICONS__
       </div>
     </aside>
   </form>
+  <section id="recognition-empty" class="summary" hidden>
+    <h2>暂无可练习的单词</h2>
+    <p>可以在已熟悉列表中恢复想练习的词。</p>
+    <button id="recognition-open-familiar" type="button" class="text-button">查看已熟悉</button>
+  </section>
   <section id="recognition-summary" class="summary" hidden>
     <h2 id="summary-heading" tabindex="-1">本轮完成</h2>
     <dl>
@@ -403,6 +472,7 @@ __DICTATION_ICONS__
         <div class="answer-row">
           <div lang="ja"><div class="kana" id="answer-kana"></div><div class="word" id="answer-word"></div></div>
           <button type="button" id="favorite-current" class="favorite" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg> <span>收藏</span></button>
+          <button type="button" id="dictation-familiar" class="text-button" aria-pressed="false">标为已熟悉</button>
         </div>
         <div class="meaning" id="answer-meaning"></div>
         <div class="answer-tools"><a id="source-link" class="source-link" target="_blank" rel="noopener">核对原书</a><button type="button" id="next">下一个单词</button></div>
@@ -595,12 +665,14 @@ function editDistance(first, second) {
   return row[second.length];
 }
 
-function makeQuestion(entry) {
+function makeQuestion(entry, unavailable = new Set()) {
   const target = lexiconById.get(entry.id);
-  const homophone = homophones.get(entry.id);
+  const isBlocked = option => unavailable.has(canonicalById.get(option.id).id);
+  const pair = homophones.get(entry.id);
+  const homophone = pair && !isBlocked(pair.other) ? pair : null;
   const synonyms = new Set([entry.word, ...(entry.aliases || [])].map(word => word.normalize('NFKC')));
   const kanji = [...entry.word].filter(char => /\p{Script=Han}/u.test(char));
-  const ranked = lexicon.filter(candidate => candidate.reading !== target.reading &&
+  const ranked = lexicon.filter(candidate => !isBlocked(candidate.entry) && candidate.reading !== target.reading &&
     !synonyms.has(candidate.entry.word.normalize('NFKC'))).map(candidate => ({
       ...candidate,
       distance: editDistance(target.reading, candidate.reading),
@@ -665,6 +737,8 @@ function studiedWordTimes(schedule, history, wrongIds) {
 const ROUND_SIZE = 10;
 const training = byId('training');
 const summary = byId('recognition-summary');
+const emptyRound = byId('recognition-empty');
+const markFamiliar = byId('recognition-familiar');
 const submit = byId('submit');
 const next = byId('recognition-next');
 const mistakeBook = byId('recognition-mistakes');
@@ -672,6 +746,7 @@ const reviewButton = byId('review-mistakes');
 const reviewFromBook = byId('start-mistake-review');
 const todayButton = byId('review-today');
 const sceneSelect = byId('scene-select');
+const startSceneButton = byId('start-scene');
 const homeStartNew = byId('home-start-new');
 const homeStartReview = byId('home-start-review');
 const scenes = new Map();
@@ -681,7 +756,7 @@ for (const entry of questionPool) {
   if (!scenes.has(scene)) scenes.set(scene, []);
   scenes.get(scene).push(entry);
 }
-for (const [scene, entries] of scenes) sceneSelect.add(new Option(`${scene} · ${entries.length} 词`, scene));
+for (const scene of scenes.keys()) sceneSelect.add(new Option(scene, scene));
 const intro = ['bjt-227-013', 'bjt-225-064', 'bjt-230-074'].map(id => wordsById.get(id));
 const newWordOrder = [...intro, ...shuffle(questionPool.filter(entry => !intro.includes(entry)))];
 let deck = [...newWordOrder];
@@ -690,20 +765,22 @@ let regularSession;
 
 function mistakeEntries() {
   const ids = Array.isArray(state.recognitionMistakes) ? state.recognitionMistakes : [];
-  return [...new Set(ids)].map(id => wordsById.get(id)).filter(Boolean);
+  return [...new Set(ids)].filter(id => !isFamiliar(id)).map(id => wordsById.get(id)).filter(Boolean);
 }
 
 function dueEntries(today = studyDay()) {
   const schedule = state.recognitionSchedule;
   const ids = new Set([...Object.keys(schedule), ...mistakeEntries().map(entry => entry.id)]);
-  return [...ids].filter(id => wordsById.has(id) && (schedule[id]?.dueDay ?? today) <= today)
+  return [...ids].filter(id => wordsById.has(id) && !isFamiliar(id) && (schedule[id]?.dueDay ?? today) <= today)
     .sort((a, b) => (schedule[a]?.dueDay ?? today) - (schedule[b]?.dueDay ?? today))
     .map(id => wordsById.get(id));
 }
 
 function studiedWords() {
   const wrongIds = mistakeEntries().map(entry => entry.id);
-  return studiedWordTimes(state.recognitionSchedule, state.history, wrongIds);
+  const studied = studiedWordTimes(state.recognitionSchedule, state.history, wrongIds);
+  for (const id of familiarIds) studied.delete(id);
+  return studied;
 }
 
 function openHomeRound(kind, label, entries) {
@@ -718,7 +795,7 @@ function openHomeRound(kind, label, entries) {
 
 function newEntries() {
   const studied = studiedWords();
-  return newWordOrder.filter(entry => !studied.has(entry.id)).slice(0, ROUND_SIZE);
+  return newWordOrder.filter(entry => !isFamiliar(entry.id) && !studied.has(entry.id)).slice(0, ROUND_SIZE);
 }
 
 function learnedReviewEntries() {
@@ -728,18 +805,33 @@ function learnedReviewEntries() {
     .slice(0, ROUND_SIZE).map(([id]) => wordsById.get(id));
 }
 
+function updateSceneOptions() {
+  for (const option of sceneSelect.options) {
+    const count = scenes.get(option.value).filter(entry => !isFamiliar(entry.id)).length;
+    option.textContent = `${option.value} · ${count} 词`;
+    option.disabled = !count;
+  }
+  const firstAvailable = [...sceneSelect.options].find(option => !option.disabled);
+  if (firstAvailable && (!sceneSelect.value || sceneSelect.selectedOptions[0].disabled)) sceneSelect.value = firstAvailable.value;
+  sceneSelect.disabled = !firstAvailable;
+  startSceneButton.disabled = !firstAvailable;
+}
+
 function updateStudyTools() {
   const entries = mistakeEntries();
   const due = dueEntries();
   const studied = studiedWords();
-  const unstudiedCount = questionPool.length - studied.size;
+  const availableCount = questionPool.length - familiarIds.size;
+  const unstudiedCount = availableCount - studied.size;
   byId('home-new-count').textContent = unstudiedCount;
   byId('home-learned-count').textContent = studied.size;
   byId('home-due-count').textContent = due.length;
   byId('home-mistake-count').textContent = entries.length;
-  byId('home-total-count').textContent = questionPool.length;
-  byId('home-progress-meter').max = questionPool.length;
+  byId('home-familiar-count').textContent = familiarIds.size;
+  byId('home-total-count').textContent = availableCount;
+  byId('home-progress-meter').max = Math.max(1, availableCount);
   byId('home-progress-meter').value = studied.size;
+  updateSceneOptions();
   homeStartNew.disabled = !unstudiedCount;
   homeStartReview.disabled = !studied.size;
   byId('mistake-count').textContent = entries.length;
@@ -836,12 +928,23 @@ function updateProgress() {
   byId('progress').max = entries.length;
   byId('progress').value = answered;
   for (const counter of training.querySelectorAll('[data-round-score]')) counter.textContent = scores[counter.dataset.roundScore];
+  updateFamiliarControl();
+}
+
+function updateFamiliarControl() {
+  const entry = session.entries[session.index];
+  markFamiliar.disabled = !entry;
+  syncFamiliarButton(markFamiliar, entry?.id);
 }
 
 function showQuestion(focus) {
+  emptyRound.hidden = true;
+  byId('progress').hidden = false;
   summary.hidden = true;
   training.hidden = false;
-  const question = session.question ??= makeQuestion(session.entries[session.index]);
+  const question = session.question ??= makeQuestion(session.entries[session.index], familiarIds);
+  if (!question.wordOptions.some(entry => entry.word === session.choices.word)) delete session.choices.word;
+  if (!question.meanings.includes(session.choices.meaning)) delete session.choices.meaning;
   byId('kana').textContent = question.entry.kana;
   const context = byId('context');
   context.textContent = question.context;
@@ -870,13 +973,14 @@ function showQuestion(focus) {
 }
 
 function startRound(entries, kind, label, focus) {
-  session = {entries, kind, label, index: 0, answered: 0, scores: {word: 0, meaning: 0, total: 0}, choices: {}, question: null, graded: false};
-  showQuestion(focus);
+  session = {entries: entries.filter(entry => !isFamiliar(entry.id)), kind, label, index: 0, answered: 0, scores: {word: 0, meaning: 0, total: 0}, choices: {}, question: null, graded: false};
+  renderRound(focus);
   updateStudyTools();
 }
 
 function startPractice(focus = false) {
-  if (!deck.length) deck = shuffle(questionPool);
+  deck = deck.filter(entry => !isFamiliar(entry.id));
+  if (!deck.length) deck = shuffle(questionPool.filter(entry => !isFamiliar(entry.id)));
   startRound(deck.splice(0, ROUND_SIZE), 'regular', '', focus);
 }
 
@@ -895,14 +999,57 @@ function startTodayReview() {
 }
 
 function startScene(scene) {
-  startExtra(shuffle(scenes.get(scene) || []).slice(0, ROUND_SIZE), 'scene', scene);
+  const entries = (scenes.get(scene) || []).filter(entry => !isFamiliar(entry.id));
+  startExtra(shuffle(entries).slice(0, ROUND_SIZE), 'scene', scene);
 }
 
 function resumePractice() {
   session = regularSession;
   regularSession = null;
-  if (session.index === session.entries.length) showSummary();
-  else showQuestion(true);
+  renderRound(true);
+  updateStudyTools();
+}
+
+function renderRound(focus) {
+  if (!session.entries.length) {
+    training.hidden = true;
+    summary.hidden = true;
+    emptyRound.hidden = false;
+    byId('progress').hidden = true;
+    byId('count').textContent = '';
+    updateFamiliarControl();
+    if (focus) byId('recognition-open-familiar').focus();
+  } else if (session.index >= session.entries.length) {
+    showSummary(focus);
+  } else {
+    showQuestion(focus);
+  }
+}
+
+function pruneRound(round) {
+  if (!round) return;
+  const {index, graded, entries} = round;
+  const prefix = index + Number(graded);
+  round.entries = [...entries.slice(0, prefix), ...entries.slice(prefix).filter(entry => !isFamiliar(entry.id))];
+  if (!graded) {
+    round.question = null;
+    if (entries[index] !== round.entries[index]) round.choices = {};
+  }
+}
+
+function syncFamiliarRounds() {
+  pruneRound(session);
+  pruneRound(regularSession);
+  if (session.kind === 'regular' && !session.entries.length && familiarIds.size < questionPool.length) {
+    startPractice();
+    return;
+  }
+  if (session.graded && session.index < session.entries.length) {
+    updateNextButton();
+    updateProgress();
+  } else {
+    renderRound(false);
+  }
   updateStudyTools();
 }
 
@@ -923,7 +1070,7 @@ function gradeGroup(group, selected, correct) {
 }
 
 function showFeedback() {
-  const {question, choices, index, entries} = session;
+  const {question, choices} = session;
   gradeGroup('word', choices.word, question.entry.word);
   gradeGroup('meaning', choices.meaning, question.entry.meaning);
   byId('word-choices').querySelectorAll('.option-details').forEach(details => { details.hidden = false; });
@@ -932,8 +1079,12 @@ function showFeedback() {
   byId('feedback').textContent = bothCorrect ? '两项都答对了' : `正确答案为 ${question.entry.word} · ${question.entry.meaning}`;
   byId('feedback').dataset.result = bothCorrect ? 'correct' : 'incorrect';
   submit.hidden = true;
-  next.textContent = index + 1 === entries.length ? '查看本轮结果' : '下一题';
+  updateNextButton();
   next.hidden = false;
+}
+
+function updateNextButton() {
+  next.textContent = session.index + 1 === session.entries.length ? '查看本轮结果' : '下一题';
 }
 
 function showUsage(question) {
@@ -977,14 +1128,16 @@ function showUsage(question) {
   byId('recognition-source').hidden = false;
 }
 
-function showSummary() {
+function showSummary(focus = true) {
+  emptyRound.hidden = true;
+  byId('progress').hidden = false;
   training.hidden = true;
   summary.hidden = false;
   updateProgress();
   const {scores, entries, label} = session;
   for (const [group, score] of Object.entries(scores)) byId(`${group}-score`).textContent = `${score} / ${entries.length}`;
   byId('summary-heading').textContent = label ? `${label}完成` : '本轮完成';
-  byId('summary-heading').focus();
+  if (focus) byId('summary-heading').focus();
 }
 
 training.addEventListener('change', () => {
@@ -1031,6 +1184,12 @@ function openMistakeBook() {
 }
 byId('mistake-book-open').addEventListener('click', openMistakeBook);
 byId('home-mistakes').addEventListener('click', openMistakeBook);
+byId('home-familiar').addEventListener('click', openFamiliarList);
+byId('recognition-open-familiar').addEventListener('click', openFamiliarList);
+markFamiliar.addEventListener('click', () => {
+  const entry = session.entries[session.index];
+  if (entry) toggleFamiliar(entry.id);
+});
 byId('usage-jump').addEventListener('click', () => {
   byId('usage-heading').focus({preventScroll: true});
   scrollToSection(byId('usage-panel'));
@@ -1039,7 +1198,7 @@ homeStartNew.addEventListener('click', () => openHomeRound('new', '新词学习'
 homeStartReview.addEventListener('click', () => openHomeRound('learned', '已学复习', learnedReviewEntries()));
 reviewButton.addEventListener('click', () => session.kind === 'regular' ? startReview() : resumePractice());
 todayButton.addEventListener('click', startTodayReview);
-byId('start-scene').addEventListener('click', () => startScene(sceneSelect.value));
+startSceneButton.addEventListener('click', () => startScene(sceneSelect.value));
 reviewFromBook.addEventListener('click', () => {
   mistakeBook.close();
   if (view !== 'recognition') switchView('recognition');
@@ -1060,6 +1219,7 @@ byId('recognition-restart').addEventListener('click', () => {
   else resumePractice();
 });
 window.addEventListener('recognition-mistakes-changed', updateStudyTools);
+window.addEventListener('familiar-words-changed', syncFamiliarRounds);
 window.addEventListener('study-home-opened', updateStudyTools);
 window.addEventListener('study-progress-reset', () => {
   deck = [...newWordOrder];

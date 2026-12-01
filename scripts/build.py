@@ -31,8 +31,11 @@ for part in ('icons', 'list', 'dialogs', 'logic'):
     app = app.replace(f'__DICTATION_{part.upper()}__', content.rstrip())
 app = app.replace('__VOCABULARY__', data).replace('__STUDY_CONTENT__', json.dumps(study, ensure_ascii=False).replace('</', '<\\/'))
 
-for output, source_pdf in (('index.html', 'dist/source.pdf'), ('dist/index.html', 'source.pdf')):
-    (ROOT / output).write_text(app.replace('__SOURCE_PDF__', source_pdf), encoding='utf-8')
+for output, asset_prefix in (('index.html', 'dist/'), ('dist/index.html', '')):
+    rendered = app.replace('__SOURCE_PDF__', asset_prefix + 'source.pdf')
+    rendered = rendered.replace('__STUDY_ART__', asset_prefix + 'assets/learning-desk.webp')
+    rendered = rendered.replace('__REVIEW_ART__', asset_prefix + 'assets/review-flashcards.webp')
+    (ROOT / output).write_text(rendered, encoding='utf-8')
 
 # Keep the previous entry points available for existing links and file-based browser data.
 legacy = re.sub(r'<!-- /?shared-\w+ -->', '', legacy).replace('__VOCABULARY__', data)
