@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6f0">
+<title>BJT · 单词识别</title>
+<style>
+:root{color-scheme:light;--page:#f5f6f0;--ink:#1b2b25;--muted:#53635a;--line:#d9e1d8;--green:#245843;--wash:#e9f2e9;--red:#a02d37;--red-wash:#fff0f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+button,input{font:inherit}
+button,a,label{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,.option:has(:focus-visible){outline:3px solid #478469;outline-offset:3px}
+[hidden]{display:none!important}
+.shell{width:min(100% - 40px,820px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:750;letter-spacing:.07em}
+.dictation{color:var(--green);font-weight:650;text-decoration:none;padding:6px 0}
+.dictation:hover{text-decoration:underline;text-underline-offset:4px}
+main{padding:32px 0 42px}
+.section-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,4vw,30px);letter-spacing:-.02em}
+.count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:5px;margin-bottom:20px;border:0;border-radius:10px;overflow:hidden;appearance:none;accent-color:var(--green);background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--green);border-radius:10px}
+progress::-moz-progress-bar{background:var(--green);border-radius:10px}
+.prompt{min-height:158px;padding:27px 20px;display:grid;align-content:center;gap:9px;text-align:center;background:var(--wash);border:1px solid #d8e7dc;border-radius:18px}
+.kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(30px,7vw,52px);line-height:1.2;overflow-wrap:anywhere;color:#194631}
+.context{color:#385548;font-size:16px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+fieldset{min-width:0;margin:0;padding:0;border:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.choices{display:grid;gap:8px}
+.option{display:flex;align-items:center;gap:10px;min-height:47px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow-wrap:anywhere}
+.option:hover:not(:has(:disabled)){border-color:#80a492}
+.option:has(:checked){border-color:#4e886b;background:#f1f7f2}
+.option:has(:disabled){cursor:default}
+.option input{flex:none;accent-color:var(--green);width:16px;height:16px;margin:0}
+.option[data-result="correct"]{border-color:#62987a;background:var(--wash);color:#194631}
+.option[data-result="incorrect"]{border-color:#c7797f;background:var(--red-wash);color:var(--red)}
+.mark{margin-left:auto;flex:none;font-weight:750}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:20px}
+.feedback{flex:1;color:var(--green);font-weight:650}
+button{min-height:44px;padding:8px 19px;border:1px solid transparent;border-radius:9px;background:var(--green);color:white;font-weight:700;cursor:pointer}
+button:hover:not(:disabled){background:#1b4534}
+button:disabled{background:#e1e8e2;color:#53635a;cursor:default}
+.summary{border:1px solid #d8e7dc;border-radius:18px;background:var(--wash);text-align:center;padding:40px 20px}
+.summary h2{font-size:26px}
+.summary dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 36px;margin:22px 0}
+.summary dt{color:var(--muted);font-size:14px}
+.summary dd{margin:3px 0 0;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
+@media(max-width:570px){header{padding:16px 0}main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{gap:10px;margin-top:14px}}
+</style>
+</head>
+<body>
+<header class="shell"><span class="brand">BJT 商务日语</span><a class="dictation" href="__DICTATION_URL__">听写练习 <span aria-hidden="true">↗</span></a></header>
+<main class="shell">
+  <div class="section-heading"><h1>单词识别</h1><span class="count" id="count"></span></div>
+  <progress id="progress" aria-label="本轮答题进度"></progress>
+  <form id="training">
+    <section class="prompt" lang="ja" aria-labelledby="kana">
+      <h2 class="kana" id="kana" tabindex="-1"></h2>
+      <p class="context" id="context" hidden></p>
+    </section>
+    <div class="answers">
+      <fieldset id="word-field"><legend>日语单词</legend><div class="choices" id="word-choices" lang="ja"></div></fieldset>
+      <fieldset id="meaning-field"><legend>中文意思</legend><div class="choices" id="meaning-choices"></div></fieldset>
+    </div>
+    <div class="actions">
+      <p class="feedback" id="feedback" role="status"></p>
+      <button id="submit" type="submit" disabled>确认答案</button>
+      <button id="next" type="button" hidden>下一题</button>
+    </div>
+  </form>
+  <section id="summary" class="summary" hidden>
+    <h2 id="summary-heading" tabindex="-1">本轮完成</h2>
+    <dl>
+      <div><dt>两项全对</dt><dd id="total-score"></dd></div>
+      <div><dt>日语单词</dt><dd id="word-score"></dd></div>
+      <div><dt>中文意思</dt><dd id="meaning-score"></dd></div>
+    </dl>
+    <button id="restart" type="button">再练一轮</button>
+  </section>
+</main>
+<script id="vocabulary" type="application/json">__VOCABULARY__</script>
+<script>
+'use strict';
+
+const byId = id => document.getElementById(id);
+const vocabulary = JSON.parse(byId('vocabulary').textContent);
+const wordsById = new Map(vocabulary.map(entry => [entry.id, entry]));
+
+// The sentence gives homophones a unique answer without revealing the spelling or Chinese gloss.
+const homophonePairs = [
+  ['bjt-227-013', 'クレジットカードで＿＿する。', 'bjt-227-014', '部長が稟議書を＿＿する。'],
+  ['bjt-225-064', '新商品の発売イベントを＿＿する。', 'bjt-225-065', '部品の寸法を国際＿＿に合わせる。'],
+  ['bjt-230-074', 'この工場では自動車を＿＿している。', 'bjt-230-075', '出張の交通費を経理部で＿＿する。'],
+  ['bjt-225-066', '応募＿＿は来週の金曜日までです。', 'bjt-225-067', '銀行などの金融＿＿に相談する。'],
+  ['bjt-227-051', 'この製品の主な＿＿は大豆です。', 'bjt-227-052', '健康のために３キロ＿＿した。'],
+  ['bjt-229-002', '社員に通勤手当を＿＿する。', 'bjt-229-003', 'このメールに＿＿ご返信ください。'],
+  ['bjt-229-010', '工事にかかる費用を＿＿する。', 'bjt-237-054', '貸借対照表に会社の＿＿を記載する。'],
+  ['bjt-229-036', '大阪に新しい＿＿を開く。', 'bjt-229-037', '顧客の＿＿からサービスを見直す。'],
+  ['bjt-230-013', '＿＿会社を通じて株を買う。', 'bjt-230-014', '新しい店舗の＿＿を調査する。'],
+  ['bjt-230-068', '同僚にこの本を＿＿。', 'bjt-230-069', '予定どおりに工事を＿＿。'],
+  ['bjt-233-006', '今日は残業せず、＿＿で退社する。', 'bjt-233-007', '受付で身分証明書を＿＿する。'],
+  ['bjt-233-050', '海外市場の＿＿を調べる。', 'bjt-233-051', '先輩の営業訪問に＿＿する。'],
+  ['bjt-235-067', 'この家電には１年間のメーカー＿＿が付く。', 'bjt-235-068', '社会＿＿制度について説明する。'],
+];
+const homophones = new Map();
+for (const [first, firstContext, second, secondContext] of homophonePairs) {
+  homophones.set(first, {context: firstContext, other: wordsById.get(second)});
+  homophones.set(second, {context: secondContext, other: wordsById.get(first)});
+}
+
+function readingKey(kana) {
+  return kana.normalize('NFKC').replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60)).replace(/\s+/g, '');
+}
+
+function meaningParts(meaning) {
+  return meaning.normalize('NFKC').split(/[,、;/。()]+/).map(part => part.trim()).filter(Boolean);
+}
+
+const lexicon = vocabulary.map(entry => ({
+  entry,
+  reading: readingKey(entry.kana),
+  meanings: meaningParts(entry.meaning),
+}));
+const lexiconById = new Map(lexicon.map(item => [item.entry.id, item]));
+const seenSpellings = new Set();
+const questionPool = lexicon.filter(({entry, reading}) => {
+  const key = JSON.stringify([reading, entry.word]);
+  if (seenSpellings.has(key)) return false;
+  seenSpellings.add(key);
+  return true;
+}).map(({entry}) => entry);
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function editDistance(first, second) {
+  let row = Array.from({length: second.length + 1}, (_, index) => index);
+  for (let i = 0; i < first.length; i++) {
+    const next = [i + 1];
+    for (let j = 0; j < second.length; j++) {
+      next.push(Math.min(row[j + 1] + 1, next[j] + 1, row[j] + Number(first[i] !== second[j])));
+    }
+    row = next;
+  }
+  return row[second.length];
+}
+
+function makeQuestion(entry) {
+  const target = lexiconById.get(entry.id);
+  const homophone = homophones.get(entry.id);
+  const synonyms = new Set([entry.word, ...(entry.aliases || [])].map(word => word.normalize('NFKC')));
+  const kanji = [...entry.word].filter(char => /\p{Script=Han}/u.test(char));
+  const ranked = lexicon.filter(candidate => candidate.reading !== target.reading &&
+    !synonyms.has(candidate.entry.word.normalize('NFKC'))).map(candidate => ({
+      ...candidate,
+      distance: editDistance(target.reading, candidate.reading),
+      sharesCharacter: kanji.some(char => candidate.entry.word.includes(char)),
+    })).sort((a, b) => a.distance - b.distance || Number(b.sharesCharacter) - Number(a.sharesCharacter));
+
+  const spellings = new Set([entry.word]);
+  const otherMeanings = new Set();
+  const meanings = [entry.meaning];
+  if (homophone) {
+    spellings.add(homophone.other.word);
+    meanings.push(homophone.other.meaning);
+    for (const part of meaningParts(homophone.other.meaning)) otherMeanings.add(part);
+  }
+  for (const candidate of ranked) {
+    if (spellings.size < 4) spellings.add(candidate.entry.word);
+    if (meanings.length < 4 && !candidate.meanings.some(part => otherMeanings.has(part) ||
+      target.meanings.some(answer => part === answer || (Math.min(part.length, answer.length) > 1 &&
+        (part.includes(answer) || answer.includes(part)))))) {
+      meanings.push(candidate.entry.meaning);
+      for (const part of candidate.meanings) otherMeanings.add(part);
+    }
+    if (spellings.size === 4 && meanings.length === 4) break;
+  }
+
+  return {entry, context: homophone?.context || '', spellings: shuffle(spellings), meanings: shuffle(meanings)};
+}
+
+const ROUND_SIZE = 10;
+const training = byId('training');
+const summary = byId('summary');
+const submit = byId('submit');
+const next = byId('next');
+let deck = [];
+let round = [];
+let index = 0;
+let answered = 0;
+let scores;
+let question;
+let graded = false;
+
+function renderOptions(group, values, language) {
+  byId(`${group}-choices`).replaceChildren(...values.map(value => {
+    const label = document.createElement('label');
+    label.className = 'option';
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = group;
+    radio.value = value;
+    const text = document.createElement('span');
+    text.lang = language;
+    text.textContent = value;
+    label.append(radio, text);
+    return label;
+  }));
+}
+
+function updateProgress() {
+  byId('count').textContent = `${Math.min(index + 1, round.length)} / ${round.length}`;
+  byId('progress').max = round.length;
+  byId('progress').value = answered;
+}
+
+function showQuestion(focus) {
+  question = makeQuestion(round[index]);
+  graded = false;
+  byId('kana').textContent = question.entry.kana;
+  const context = byId('context');
+  context.textContent = question.context;
+  context.hidden = !question.context;
+  const kana = byId('kana');
+  if (question.context) kana.setAttribute('aria-describedby', 'context');
+  else kana.removeAttribute('aria-describedby');
+  renderOptions('word', question.spellings, 'ja');
+  renderOptions('meaning', question.meanings, 'zh-CN');
+  for (const group of ['word', 'meaning']) byId(`${group}-field`).disabled = false;
+  byId('feedback').textContent = '';
+  submit.disabled = true;
+  submit.hidden = false;
+  next.hidden = true;
+  updateProgress();
+  if (focus) kana.focus();
+}
+
+function startRound(intro = [], focus = false) {
+  if (!deck.length) deck = [...intro, ...shuffle(questionPool.filter(entry => !intro.includes(entry)))];
+  round = deck.splice(0, ROUND_SIZE);
+  index = 0;
+  answered = 0;
+  scores = {word: 0, meaning: 0, total: 0};
+  summary.hidden = true;
+  training.hidden = false;
+  showQuestion(focus);
+}
+
+function gradeGroup(group, selected, correct) {
+  const field = byId(`${group}-field`);
+  for (const radio of field.querySelectorAll('input')) {
+    if (radio.value !== correct && radio.value !== selected) continue;
+    const label = radio.closest('label');
+    const right = radio.value === correct;
+    label.dataset.result = right ? 'correct' : 'incorrect';
+    const mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = right ? '✓' : '×';
+    label.append(mark);
+  }
+  field.disabled = true;
+  return selected === correct;
+}
+
+training.addEventListener('change', () => {
+  const choices = new FormData(training);
+  submit.disabled = !choices.has('word') || !choices.has('meaning');
+});
+
+training.addEventListener('submit', event => {
+  event.preventDefault();
+  const choices = new FormData(training);
+  if (graded || !choices.has('word') || !choices.has('meaning')) return;
+  graded = true;
+  const wordCorrect = gradeGroup('word', choices.get('word'), question.entry.word);
+  const meaningCorrect = gradeGroup('meaning', choices.get('meaning'), question.entry.meaning);
+  const bothCorrect = wordCorrect && meaningCorrect;
+  scores.word += Number(wordCorrect);
+  scores.meaning += Number(meaningCorrect);
+  scores.total += Number(bothCorrect);
+  answered++;
+  updateProgress();
+  byId('feedback').textContent = bothCorrect ? '两项都答对了' : `正确答案为 ${question.entry.word} · ${question.entry.meaning}`;
+  submit.hidden = true;
+  next.textContent = index + 1 === round.length ? '查看本轮结果' : '下一题';
+  next.hidden = false;
+  next.focus();
+});
+
+next.addEventListener('click', () => {
+  index++;
+  if (index < round.length) {
+    showQuestion(true);
+    return;
+  }
+  training.hidden = true;
+  summary.hidden = false;
+  for (const [group, score] of Object.entries(scores)) byId(`${group}-score`).textContent = `${score} / ${round.length}`;
+  byId('summary-heading').focus();
+});
+
+byId('restart').addEventListener('click', () => startRound([], true));
+startRound(['bjt-227-013', 'bjt-225-064', 'bjt-230-074'].map(id => wordsById.get(id)));
+</script>
+</body>
+</html>
