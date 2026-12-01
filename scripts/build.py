@@ -1,4 +1,5 @@
 import base64
+import csv
 import json
 import re
 from pathlib import Path
@@ -7,6 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 words = json.loads((ROOT / 'dist/vocab.json').read_text(encoding='utf-8'))
 assert len({word['id'] for word in words}) == len(words), 'Duplicate word IDs'
 data = json.dumps(words, ensure_ascii=False).replace('</', '<\\/')
+words_by_id = {word['id']: word for word in words}
+study = {}
+with (ROOT / 'source/study-content.tsv').open(encoding='utf-8', newline='') as source:
+    for row in csv.DictReader(source, delimiter='\t'):
+        word_id = row.pop('id')
+        assert word_id in words_by_id and word_id not in study, f'Invalid or repeated study ID {word_id}'
+        assert all(row[field].strip() for field in ('scene', 'collocation', 'ja', 'zh')), word_id
+        printed_page = row.pop('printedPage')
+        if printed_page:
+            assert int(printed_page) == words_by_id[word_id]['page'] - 8, word_id
+            row['printedPage'] = int(printed_page)
+        study[word_id] = row
 
 legacy = (ROOT / 'source/index.template.html').read_text(encoding='utf-8')
 app = (ROOT / 'source/app.template.html').read_text(encoding='utf-8')
@@ -16,7 +29,7 @@ for part in ('icons', 'list', 'dialogs', 'logic'):
     content, section_end, _ = section.partition(end)
     assert section_start and section_end, f'Missing shared dictation {part}'
     app = app.replace(f'__DICTATION_{part.upper()}__', content.rstrip())
-app = app.replace('__VOCABULARY__', data)
+app = app.replace('__VOCABULARY__', data).replace('__STUDY_CONTENT__', json.dumps(study, ensure_ascii=False).replace('</', '<\\/'))
 
 for output, source_pdf in (('index.html', 'dist/source.pdf'), ('dist/index.html', 'source.pdf')):
     (ROOT / output).write_text(app.replace('__SOURCE_PDF__', source_pdf), encoding='utf-8')

@@ -13,7 +13,7 @@ button,input,select,textarea{font:inherit}
 button,a,label{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.option:has(:focus-visible){outline:3px solid #478469;outline-offset:3px}
 [hidden]{display:none!important}
-.shell{width:min(100% - 40px,820px);margin-inline:auto}
+.shell{width:min(100% - 40px,1560px);margin-inline:auto}
 .app-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .brand{font-size:17px;font-weight:750;letter-spacing:.07em}
 .app-nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -25,6 +25,14 @@ main{padding:32px 0 42px}
 h1,h2,p{margin:0}
 h1{font-size:clamp(23px,4vw,30px);letter-spacing:-.02em}
 .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:20px}
+.home-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:245px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);border-radius:20px;background:var(--wash)}
+.home-card-review{background:#f7f3e8;border-color:#e7dfce}
+.home-card h2{font-size:clamp(21px,3vw,29px);font-weight:750}
+.home-metrics{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 18px;color:var(--muted);font-size:14px}
+.home-metrics strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.home-card button{margin-top:auto}
+@media(max-width:570px){.home-grid{grid-template-columns:1fr;margin-top:14px}.home-card{min-height:166px;gap:9px}}
 progress{display:block;width:100%;height:5px;margin-bottom:20px;border:0;border-radius:10px;overflow:hidden;appearance:none;accent-color:var(--green);background:var(--line)}
 progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--green);border-radius:10px}
@@ -42,6 +50,7 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 .option:has(:checked){border-color:#4e886b;background:#f1f7f2}
 .option:has(:disabled){cursor:default}
 .option input{flex:none;accent-color:var(--green);width:16px;height:16px;margin:0}
+.option-details{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--muted);font-size:13px}
 .option[data-result="correct"]{border-color:#62987a;background:var(--wash);color:#194631}
 .option[data-result="incorrect"]{border-color:#c7797f;background:var(--red-wash);color:var(--red)}
 .mark{margin-left:auto;flex:none;font-weight:750}
@@ -55,6 +64,52 @@ button:disabled{background:#e1e8e2;color:#53635a;cursor:default}
 .summary dl{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 36px;margin:22px 0}
 .summary dt{color:var(--muted);font-size:14px}
 .summary dd{margin:3px 0 0;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
+.recognition-layout{display:grid;gap:18px}
+.recognition-main,.recognition-companion{min-width:0}
+.study-tools{display:flex;flex-wrap:wrap;gap:8px;align-content:start}
+.study-tools button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.study-tools .primary-tool{background:var(--green);color:white;border-color:var(--green)}
+.study-tools button:disabled{background:#f1f3ee;color:var(--muted);border-color:var(--line);cursor:default}
+.tool-count{font-variant-numeric:tabular-nums;color:inherit}
+.scene-controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.scene-controls label{font-size:14px;font-weight:650}
+.scene-controls select{flex:1;min-width:0}
+.recognition-companion{margin-top:15px;display:grid;gap:12px;align-content:start}
+.study-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+.study-card h2{font-size:16px}
+.study-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.study-score dt{font-size:12px;color:var(--muted)}
+.study-score dd{margin:0;font-size:20px;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
+.usage-list{list-style:none;margin:0;padding:0;overflow-wrap:anywhere}
+.usage-list li{padding:9px 0;border-bottom:1px solid var(--line)}
+.usage-list li:last-child{border-bottom:0;padding-bottom:0}
+.usage-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-bottom:4px}
+.usage-head span,.usage-translation{color:var(--muted);font-size:13px}
+.usage-sentence{font-size:14px}
+.origin-link{display:inline-block;font-size:13px;overflow-wrap:anywhere}
+.usage-list .origin-link{margin-top:2px}
+.reference-card{padding-block:10px}
+@media(min-width:1080px){
+  .shell{width:min(100% - 64px,1560px)}
+  .recognition-layout{grid-template-columns:clamp(180px,15vw,235px) minmax(0,1fr);gap:22px;align-items:start}
+  .study-tools{display:grid;grid-template-columns:minmax(0,1fr)}
+  .study-tools button{width:100%}
+  .scene-controls{margin-top:8px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr)}
+  .recognition-form{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,23vw,340px);grid-template-areas:"prompt companion" "answers companion" "actions companion";align-items:start;align-content:start;column-gap:22px;grid-template-rows:auto auto 1fr}
+  .recognition-form>.prompt{grid-area:prompt}
+  .recognition-form>.answers{grid-area:answers}
+  .recognition-form>.actions{grid-area:actions}
+  .recognition-companion{grid-area:companion;margin-top:0}
+  #practice{display:grid;grid-template-columns:minmax(0,1fr) clamp(238px,23vw,340px);column-gap:22px;align-items:start}
+  #practice>progress,#practice>.toolbar,#practice>.banner{grid-column:1/-1}
+  #study-card,#empty-practice,#summary{grid-column:1;grid-row:4}
+  #practice .dictation-stats{grid-column:2;grid-row:4;margin:0;padding:16px;border:1px solid var(--line);border-radius:14px;background:white;display:grid}
+  #practice .dictation-stats div{justify-content:space-between}
+}
+.mistake-list{list-style:none;padding:0;margin:12px 0;max-height:44dvh;overflow:auto}
+.mistake-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.mistake-list small{display:block;color:var(--muted)}
+.mistake-actions{justify-content:flex-end}
 svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body>svg{width:0;height:0}
 a{color:var(--green);text-underline-offset:3px}
@@ -121,6 +176,7 @@ a{color:var(--green);text-underline-offset:3px}
 .switchline input{accent-color:var(--green);width:18px;height:18px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:10px 14px;border-radius:9px;background:var(--green);color:white}
 @media(max-width:650px){.app-header{padding:12px 0 8px}.app-nav{order:1;width:100%}.app-nav button{flex:1;padding-inline:5px}}
+@media(max-width:400px){.app-nav button{font-size:13px;padding-inline:2px}}
 @media(max-width:570px){main{padding:23px 0 30px}.answers{grid-template-columns:1fr;gap:15px;margin-top:15px}.prompt{min-height:123px;padding:20px 12px}.option{min-height:42px;padding-block:8px}.actions{flex-wrap:wrap;gap:8px;margin-top:14px}.actions button{padding-inline:12px}.toolbar #shuffle{margin-left:0}.entry{grid-template-columns:minmax(0,1fr) auto}.entry .meaning{grid-column:1;grid-row:2}.entry-buttons{grid-column:2;grid-row:1/3;justify-content:flex-end}}
 </style>
 </head>
@@ -129,7 +185,8 @@ __DICTATION_ICONS__
 <header class="shell app-header">
   <span class="brand">BJT 商务日语</span>
   <nav class="app-nav" aria-label="主导航">
-    <button type="button" class="active" data-view="recognition" aria-current="page">单词识别</button>
+    <button type="button" class="active" data-view="home" aria-current="page">首页</button>
+    <button type="button" data-view="recognition">单词识别</button>
     <button type="button" data-view="practice">听写练习</button>
     <button type="button" data-view="library">全部词库</button>
     <button type="button" data-view="notebook">收藏笔记</button>
@@ -138,13 +195,37 @@ __DICTATION_ICONS__
 </header>
 <main class="shell">
   <div class="section-heading">
-    <h1 id="page-title" tabindex="-1">单词识别</h1>
-    <span class="count" id="count"></span>
+    <h1 id="page-title" tabindex="-1">学习首页</h1>
+    <span class="count" id="count" hidden></span>
     <span class="count" id="card-counter" hidden></span>
   </div>
-  <section id="recognition-panel">
+  <section id="home-panel" class="home-grid" aria-label="学习方式">
+    <section class="home-card" aria-labelledby="home-new-heading">
+      <h2 id="home-new-heading">学习新单词</h2>
+      <p class="home-metrics"><span><strong id="home-new-count">0</strong> 个未学</span></p>
+      <button type="button" id="home-start-new" disabled>开始学习</button>
+    </section>
+    <section class="home-card home-card-review" aria-labelledby="home-review-heading">
+      <h2 id="home-review-heading">复习已学单词</h2>
+      <p class="home-metrics"><span><strong id="home-learned-count">0</strong> 个已学</span><span><strong id="home-due-count">0</strong> 个到期</span></p>
+      <button type="button" id="home-start-review" disabled>开始复习</button>
+    </section>
+  </section>
+  <section id="recognition-panel" hidden>
+  <div class="recognition-layout">
+  <aside class="study-tools" aria-label="识别练习工具">
+    <button type="button" class="primary-tool" id="review-today" disabled>今日复习 <span class="tool-count" id="today-count">0</span></button>
+    <button type="button" class="text-button" id="mistake-book-open" aria-haspopup="dialog">错题本 <span class="tool-count" id="mistake-count">0</span></button>
+    <button type="button" class="text-button" id="review-mistakes" disabled>复习错题</button>
+    <div class="scene-controls">
+      <label for="scene-select">商务场景</label>
+      <select class="select" id="scene-select"></select>
+      <button type="button" class="text-button" id="start-scene">开始场景练习</button>
+    </div>
+  </aside>
+  <div class="recognition-main">
   <progress id="progress" aria-label="本轮答题进度"></progress>
-  <form id="training">
+  <form id="training" class="recognition-form">
     <section class="prompt" lang="ja" aria-labelledby="kana">
       <h2 class="kana" id="kana" tabindex="-1"></h2>
       <p class="context" id="context" hidden></p>
@@ -158,6 +239,23 @@ __DICTATION_ICONS__
       <button id="submit" type="submit" disabled>确认答案</button>
       <button id="recognition-next" type="button" hidden>下一题</button>
     </div>
+    <aside class="recognition-companion" aria-label="答题统计与用法">
+      <section class="study-card" aria-labelledby="round-stats-heading">
+        <h2 id="round-stats-heading">本轮答对</h2>
+        <dl class="study-score">
+          <div><dt>两项全对</dt><dd data-round-score="total">0</dd></div>
+          <div><dt>日语单词</dt><dd data-round-score="word">0</dd></div>
+          <div><dt>中文意思</dt><dd data-round-score="meaning">0</dd></div>
+        </dl>
+      </section>
+      <section class="study-card" id="usage-panel" hidden>
+        <h2>选项用法</h2>
+        <ul class="usage-list" id="usage-list"></ul>
+      </section>
+      <div class="study-card reference-card" id="recognition-source" hidden>
+        <a class="origin-link" id="recognition-source-link" target="_blank" rel="noopener">核对原书词条</a>
+      </div>
+    </aside>
   </form>
   <section id="recognition-summary" class="summary" hidden>
     <h2 id="summary-heading" tabindex="-1">本轮完成</h2>
@@ -168,6 +266,8 @@ __DICTATION_ICONS__
     </dl>
     <button id="recognition-restart" type="button">再练一轮</button>
   </section>
+  </div>
+  </div>
   </section>
 
   <section id="practice" hidden>
@@ -232,7 +332,17 @@ __DICTATION_ICONS__
   __DICTATION_LIST__
 </main>
 __DICTATION_DIALOGS__
+<dialog class="modal" id="recognition-mistakes" aria-labelledby="mistake-book-heading">
+  <div class="modal-header">
+    <h2 id="mistake-book-heading">单词识别错题本</h2>
+    <button type="button" class="icon-btn" data-close="recognition-mistakes" aria-label="关闭错题本"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <p id="mistake-empty">暂无错题。</p>
+  <ul class="mistake-list" id="mistake-list" hidden></ul>
+  <div class="row mistake-actions"><button type="button" id="start-mistake-review" disabled>开始复习</button></div>
+</dialog>
 <script id="vocabulary" type="application/json">__VOCABULARY__</script>
+<script id="study-content" type="application/json">__STUDY_CONTENT__</script>
 <script id="dictation-script">
 __DICTATION_LOGIC__
 </script>
@@ -242,6 +352,7 @@ __DICTATION_LOGIC__
 
 const byId = id => document.getElementById(id);
 const vocabulary = JSON.parse(byId('vocabulary').textContent);
+const studyContent = JSON.parse(byId('study-content').textContent);
 const wordsById = new Map(vocabulary.map(entry => [entry.id, entry]));
 
 // The sentence gives homophones a unique answer without revealing the spelling or Chinese gloss.
@@ -280,13 +391,14 @@ const lexicon = vocabulary.map(entry => ({
   meanings: meaningParts(entry.meaning),
 }));
 const lexiconById = new Map(lexicon.map(item => [item.entry.id, item]));
-const seenSpellings = new Set();
-const questionPool = lexicon.filter(({entry, reading}) => {
+const firstBySpelling = new Map();
+const canonicalById = new Map();
+for (const {entry, reading} of lexicon) {
   const key = JSON.stringify([reading, entry.word]);
-  if (seenSpellings.has(key)) return false;
-  seenSpellings.add(key);
-  return true;
-}).map(({entry}) => entry);
+  if (!firstBySpelling.has(key)) firstBySpelling.set(key, entry);
+  canonicalById.set(entry.id, firstBySpelling.get(key));
+}
+const questionPool = [...firstBySpelling.values()];
 
 function shuffle(items) {
   const result = [...items];
@@ -321,26 +433,59 @@ function makeQuestion(entry) {
       sharesCharacter: kanji.some(char => candidate.entry.word.includes(char)),
     })).sort((a, b) => a.distance - b.distance || Number(b.sharesCharacter) - Number(a.sharesCharacter));
 
-  const spellings = new Set([entry.word]);
+  const spellings = new Map([[entry.word, entry]]);
   const otherMeanings = new Set();
   const meanings = [entry.meaning];
   if (homophone) {
-    spellings.add(homophone.other.word);
+    spellings.set(homophone.other.word, homophone.other);
     meanings.push(homophone.other.meaning);
     for (const part of meaningParts(homophone.other.meaning)) otherMeanings.add(part);
   }
+  const spellingCandidates = studyContent[entry.id]
+    ? [...ranked.filter(candidate => studyContent[candidate.entry.id]), ...ranked]
+    : ranked;
+  for (const {entry: option} of spellingCandidates) {
+    if (!spellings.has(option.word)) spellings.set(option.word, option);
+    if (spellings.size === 4) break;
+  }
   for (const candidate of ranked) {
-    if (spellings.size < 4) spellings.add(candidate.entry.word);
     if (meanings.length < 4 && !candidate.meanings.some(part => otherMeanings.has(part) ||
       target.meanings.some(answer => part === answer || (Math.min(part.length, answer.length) > 1 &&
         (part.includes(answer) || answer.includes(part)))))) {
       meanings.push(candidate.entry.meaning);
       for (const part of candidate.meanings) otherMeanings.add(part);
     }
-    if (spellings.size === 4 && meanings.length === 4) break;
+    if (meanings.length === 4) break;
   }
 
-  return {entry, context: homophone?.context || '', spellings: shuffle(spellings), meanings: shuffle(meanings)};
+  return {entry, context: homophone?.context || '', wordOptions: shuffle(spellings.values()), meanings: shuffle(meanings)};
+}
+
+const REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30];
+
+function studyDay(date = new Date()) {
+  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
+}
+
+function nextReview(previous, correct, today, updatedAt) {
+  if (!correct) return {step: 0, dueDay: today, updatedAt};
+  if (previous?.dueDay > today) return previous;
+  const step = Math.min(previous?.step ?? 0, REVIEW_INTERVALS.length - 1);
+  return {step: Math.min(step + 1, REVIEW_INTERVALS.length - 1), dueDay: today + REVIEW_INTERVALS[step], updatedAt};
+}
+
+function studiedWordTimes(schedule, history, wrongIds) {
+  const times = new Map();
+  const remember = (id, time) => {
+    const canonical = canonicalById.get(id);
+    if (canonical) times.set(canonical.id, Math.max(times.get(canonical.id) ?? 0, time));
+  };
+  for (const id of wrongIds) remember(id, 0);
+  for (const [id, record] of Object.entries(schedule)) remember(id, record.updatedAt ?? 0);
+  for (const [id, record] of Object.entries(history)) {
+    if (record?.attempts > 0 || record?.last > 0) remember(id, record.last || 0);
+  }
+  return times;
 }
 
 const ROUND_SIZE = 10;
@@ -348,39 +493,174 @@ const training = byId('training');
 const summary = byId('recognition-summary');
 const submit = byId('submit');
 const next = byId('recognition-next');
-let deck = [];
-let round = [];
-let index = 0;
-let answered = 0;
-let scores;
-let question;
-let graded = false;
+const mistakeBook = byId('recognition-mistakes');
+const reviewButton = byId('review-mistakes');
+const reviewFromBook = byId('start-mistake-review');
+const todayButton = byId('review-today');
+const sceneSelect = byId('scene-select');
+const homeStartNew = byId('home-start-new');
+const homeStartReview = byId('home-start-review');
+const scenes = new Map();
+for (const entry of questionPool) {
+  const scene = studyContent[entry.id]?.scene;
+  if (!scene) continue;
+  if (!scenes.has(scene)) scenes.set(scene, []);
+  scenes.get(scene).push(entry);
+}
+for (const [scene, entries] of scenes) sceneSelect.add(new Option(`${scene} · ${entries.length} 词`, scene));
+const intro = ['bjt-227-013', 'bjt-225-064', 'bjt-230-074'].map(id => wordsById.get(id));
+const newWordOrder = [...intro, ...shuffle(questionPool.filter(entry => !intro.includes(entry)))];
+let deck = [...newWordOrder];
+let session;
+let regularSession;
 
-function renderOptions(group, values, language) {
-  byId(`${group}-choices`).replaceChildren(...values.map(value => {
+function mistakeEntries() {
+  const ids = Array.isArray(state.recognitionMistakes) ? state.recognitionMistakes : [];
+  return [...new Set(ids)].map(id => wordsById.get(id)).filter(Boolean);
+}
+
+function dueEntries(today = studyDay()) {
+  const schedule = state.recognitionSchedule;
+  const ids = new Set([...Object.keys(schedule), ...mistakeEntries().map(entry => entry.id)]);
+  return [...ids].filter(id => wordsById.has(id) && (schedule[id]?.dueDay ?? today) <= today)
+    .sort((a, b) => (schedule[a]?.dueDay ?? today) - (schedule[b]?.dueDay ?? today))
+    .map(id => wordsById.get(id));
+}
+
+function studiedWords() {
+  const wrongIds = mistakeEntries().map(entry => entry.id);
+  return studiedWordTimes(state.recognitionSchedule, state.history, wrongIds);
+}
+
+function openHomeRound(kind, label, entries) {
+  if (!entries.length) return;
+  switchView('recognition');
+  if (session.kind === kind && session.index < session.entries.length) {
+    byId('kana').focus();
+    return;
+  }
+  startExtra(entries, kind, label);
+}
+
+function newEntries() {
+  const studied = studiedWords();
+  return newWordOrder.filter(entry => !studied.has(entry.id)).slice(0, ROUND_SIZE);
+}
+
+function learnedReviewEntries() {
+  const due = dueEntries();
+  if (due.length) return due.slice(0, ROUND_SIZE);
+  return [...studiedWords()].sort((a, b) => a[1] - b[1])
+    .slice(0, ROUND_SIZE).map(([id]) => wordsById.get(id));
+}
+
+function updateStudyTools() {
+  const entries = mistakeEntries();
+  const due = dueEntries();
+  const studied = studiedWords();
+  const unstudiedCount = questionPool.length - studied.size;
+  byId('home-new-count').textContent = unstudiedCount;
+  byId('home-learned-count').textContent = studied.size;
+  byId('home-due-count').textContent = due.length;
+  homeStartNew.disabled = !unstudiedCount;
+  homeStartReview.disabled = !studied.size;
+  byId('mistake-count').textContent = entries.length;
+  byId('today-count').textContent = due.length;
+  todayButton.disabled = !due.length || (session.kind === 'scheduled' && !training.hidden);
+  const extraPractice = session.kind !== 'regular';
+  reviewButton.textContent = extraPractice ? '返回普通练习' : '复习错题';
+  reviewButton.disabled = !extraPractice && !entries.length;
+  const inProgress = session.kind === 'mistakes' && session.index < session.entries.length;
+  reviewFromBook.textContent = inProgress ? '继续复习' : '开始复习';
+  reviewFromBook.disabled = !inProgress && !entries.length;
+  if (!summary.hidden) {
+    const restartText = {
+      regular: '再练一轮',
+      scene: '再练本场景',
+      mistakes: entries.length ? '继续复习错题' : '返回普通练习',
+      scheduled: due.length ? '继续今日复习' : '返回普通练习',
+      new: unstudiedCount ? '继续学习新词' : '返回首页',
+      learned: due.length ? '继续复习到期词' : '返回首页',
+    };
+    byId('recognition-restart').textContent = restartText[session.kind];
+  }
+  if (!mistakeBook.open) return;
+
+  byId('mistake-empty').hidden = !!entries.length;
+  const list = byId('mistake-list');
+  list.hidden = !entries.length;
+  list.replaceChildren(...entries.map(entry => {
+    const item = document.createElement('li');
+    const japanese = document.createElement('span');
+    japanese.lang = 'ja';
+    japanese.textContent = entry.word;
+    const reading = document.createElement('small');
+    reading.textContent = entry.kana;
+    japanese.append(reading);
+    const meaning = document.createElement('span');
+    meaning.textContent = entry.meaning;
+    item.append(japanese, meaning);
+    return item;
+  }));
+}
+
+function recordAnswer(id, correct) {
+  const now = new Date();
+  const previous = state.recognitionSchedule[id];
+  const scheduled = nextReview(previous, correct, studyDay(now), now.getTime());
+  state.recognitionSchedule[id] = scheduled;
+  const review = session.kind === 'mistakes' || session.kind === 'scheduled' || session.kind === 'learned';
+  if (!correct || review) {
+    const ids = new Set(mistakeEntries().map(entry => entry.id));
+    if (correct) ids.delete(id);
+    else ids.add(id);
+    state.recognitionMistakes = [...ids];
+  }
+  save();
+  updateStudyTools();
+}
+
+function renderOptions(group, options, language) {
+  byId(`${group}-choices`).replaceChildren(...options.map(({value, kana, meaning}) => {
     const label = document.createElement('label');
     label.className = 'option';
     const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = group;
     radio.value = value;
+    radio.checked = session.choices[group] === value;
     const text = document.createElement('span');
     text.lang = language;
     text.textContent = value;
+    if (kana) {
+      const details = document.createElement('small');
+      details.className = 'option-details';
+      details.hidden = true;
+      const reading = document.createElement('span');
+      reading.textContent = kana;
+      const gloss = document.createElement('span');
+      gloss.lang = 'zh-CN';
+      gloss.textContent = meaning;
+      details.append(reading, gloss);
+      text.append(details);
+    }
     label.append(radio, text);
     return label;
   }));
 }
 
 function updateProgress() {
-  byId('count').textContent = `${Math.min(index + 1, round.length)} / ${round.length}`;
-  byId('progress').max = round.length;
+  const {index, entries, answered, scores, label} = session;
+  byId('count').textContent = `${label ? `${label} · ` : ''}${Math.min(index + 1, entries.length)} / ${entries.length}`;
+  byId('progress').max = entries.length;
   byId('progress').value = answered;
+  for (const counter of training.querySelectorAll('[data-round-score]')) counter.textContent = scores[counter.dataset.roundScore];
 }
 
 function showQuestion(focus) {
-  question = makeQuestion(round[index]);
-  graded = false;
+  summary.hidden = true;
+  training.hidden = false;
+  const question = session.question ??= makeQuestion(session.entries[session.index]);
   byId('kana').textContent = question.entry.kana;
   const context = byId('context');
   context.textContent = question.context;
@@ -388,26 +668,55 @@ function showQuestion(focus) {
   const kana = byId('kana');
   if (question.context) kana.setAttribute('aria-describedby', 'context');
   else kana.removeAttribute('aria-describedby');
-  renderOptions('word', question.spellings, 'ja');
-  renderOptions('meaning', question.meanings, 'zh-CN');
+  renderOptions('word', question.wordOptions.map(({word, kana, meaning}) => ({value: word, kana, meaning})), 'ja');
+  renderOptions('meaning', question.meanings.map(value => ({value})), 'zh-CN');
   for (const group of ['word', 'meaning']) byId(`${group}-field`).disabled = false;
   byId('feedback').textContent = '';
-  submit.disabled = true;
+  byId('usage-panel').hidden = true;
+  byId('recognition-source').hidden = true;
+  submit.disabled = !session.choices.word || !session.choices.meaning;
   submit.hidden = false;
   next.hidden = true;
   updateProgress();
+  if (session.graded) showFeedback();
   if (focus) kana.focus();
 }
 
-function startRound(intro = [], focus = false) {
-  if (!deck.length) deck = [...intro, ...shuffle(questionPool.filter(entry => !intro.includes(entry)))];
-  round = deck.splice(0, ROUND_SIZE);
-  index = 0;
-  answered = 0;
-  scores = {word: 0, meaning: 0, total: 0};
-  summary.hidden = true;
-  training.hidden = false;
+function startRound(entries, kind, label, focus) {
+  session = {entries, kind, label, index: 0, answered: 0, scores: {word: 0, meaning: 0, total: 0}, choices: {}, question: null, graded: false};
   showQuestion(focus);
+  updateStudyTools();
+}
+
+function startPractice(focus = false) {
+  if (!deck.length) deck = shuffle(questionPool);
+  startRound(deck.splice(0, ROUND_SIZE), 'regular', '', focus);
+}
+
+function startExtra(entries, kind, label) {
+  if (!entries.length) return;
+  if (session.kind === 'regular') regularSession = session;
+  startRound(entries, kind, label, true);
+}
+
+function startReview() {
+  startExtra(shuffle(mistakeEntries()), 'mistakes', '错题复习');
+}
+
+function startTodayReview() {
+  startExtra(dueEntries().slice(0, ROUND_SIZE), 'scheduled', '今日复习');
+}
+
+function startScene(scene) {
+  startExtra(shuffle(scenes.get(scene) || []).slice(0, ROUND_SIZE), 'scene', scene);
+}
+
+function resumePractice() {
+  session = regularSession;
+  regularSession = null;
+  if (session.index === session.entries.length) showSummary();
+  else showQuestion(true);
+  updateStudyTools();
 }
 
 function gradeGroup(group, selected, correct) {
@@ -424,48 +733,139 @@ function gradeGroup(group, selected, correct) {
     label.append(mark);
   }
   field.disabled = true;
-  return selected === correct;
+}
+
+function showFeedback() {
+  const {question, choices, index, entries} = session;
+  gradeGroup('word', choices.word, question.entry.word);
+  gradeGroup('meaning', choices.meaning, question.entry.meaning);
+  byId('word-choices').querySelectorAll('.option-details').forEach(details => { details.hidden = false; });
+  showUsage(question);
+  const bothCorrect = choices.word === question.entry.word && choices.meaning === question.entry.meaning;
+  byId('feedback').textContent = bothCorrect ? '两项都答对了' : `正确答案为 ${question.entry.word} · ${question.entry.meaning}`;
+  submit.hidden = true;
+  next.textContent = index + 1 === entries.length ? '查看本轮结果' : '下一题';
+  next.hidden = false;
+}
+
+function showUsage(question) {
+  const items = [];
+  for (const entry of question.wordOptions) {
+    const example = studyContent[entry.id];
+    if (!example) continue;
+    const item = document.createElement('li');
+    const head = document.createElement('div');
+    head.className = 'usage-head';
+    head.lang = 'ja';
+    const term = document.createElement('strong');
+    term.textContent = entry.word;
+    const collocation = document.createElement('span');
+    collocation.textContent = example.collocation;
+    const sentence = document.createElement('p');
+    sentence.lang = 'ja';
+    sentence.className = 'usage-sentence';
+    sentence.textContent = example.ja;
+    const translation = document.createElement('p');
+    translation.className = 'usage-translation';
+    translation.textContent = example.zh;
+    head.append(term, collocation);
+    item.append(head, sentence, translation);
+    if (example.printedPage) {
+      const origin = document.createElement('a');
+      origin.className = 'origin-link';
+      origin.href = sourcePage(entry.page);
+      origin.target = '_blank';
+      origin.rel = 'noopener';
+      origin.textContent = `原书例句 · 第 ${example.printedPage} 页`;
+      item.append(origin);
+    }
+    items.push(item);
+  }
+  byId('usage-list').replaceChildren(...items);
+  byId('usage-panel').hidden = !items.length;
+  byId('recognition-source-link').href = sourcePage(question.entry.page);
+  byId('recognition-source-link').textContent = `核对原书词条 · 第 ${question.entry.page - 8} 页`;
+  byId('recognition-source').hidden = false;
+}
+
+function showSummary() {
+  training.hidden = true;
+  summary.hidden = false;
+  updateProgress();
+  const {scores, entries, label} = session;
+  for (const [group, score] of Object.entries(scores)) byId(`${group}-score`).textContent = `${score} / ${entries.length}`;
+  byId('summary-heading').textContent = label ? `${label}完成` : '本轮完成';
+  byId('summary-heading').focus();
 }
 
 training.addEventListener('change', () => {
-  const choices = new FormData(training);
-  submit.disabled = !choices.has('word') || !choices.has('meaning');
+  session.choices = Object.fromEntries(new FormData(training));
+  submit.disabled = !session.choices.word || !session.choices.meaning;
 });
 
 training.addEventListener('submit', event => {
   event.preventDefault();
-  const choices = new FormData(training);
-  if (graded || !choices.has('word') || !choices.has('meaning')) return;
-  graded = true;
-  const wordCorrect = gradeGroup('word', choices.get('word'), question.entry.word);
-  const meaningCorrect = gradeGroup('meaning', choices.get('meaning'), question.entry.meaning);
+  const {question, choices, scores} = session;
+  if (session.graded || !choices.word || !choices.meaning) return;
+  session.graded = true;
+  const wordCorrect = choices.word === question.entry.word;
+  const meaningCorrect = choices.meaning === question.entry.meaning;
   const bothCorrect = wordCorrect && meaningCorrect;
   scores.word += Number(wordCorrect);
   scores.meaning += Number(meaningCorrect);
   scores.total += Number(bothCorrect);
-  answered++;
+  session.answered++;
   updateProgress();
-  byId('feedback').textContent = bothCorrect ? '两项都答对了' : `正确答案为 ${question.entry.word} · ${question.entry.meaning}`;
-  submit.hidden = true;
-  next.textContent = index + 1 === round.length ? '查看本轮结果' : '下一题';
-  next.hidden = false;
+  recordAnswer(question.entry.id, bothCorrect);
+  showFeedback();
   next.focus();
 });
 
 next.addEventListener('click', () => {
-  index++;
-  if (index < round.length) {
+  session.index++;
+  if (session.index < session.entries.length) {
+    session.question = null;
+    session.choices = {};
+    session.graded = false;
     showQuestion(true);
-    return;
+  } else {
+    showSummary();
+    updateStudyTools();
   }
-  training.hidden = true;
-  summary.hidden = false;
-  for (const [group, score] of Object.entries(scores)) byId(`${group}-score`).textContent = `${score} / ${round.length}`;
-  byId('summary-heading').focus();
 });
 
-byId('recognition-restart').addEventListener('click', () => startRound([], true));
-startRound(['bjt-227-013', 'bjt-225-064', 'bjt-230-074'].map(id => wordsById.get(id)));
+byId('mistake-book-open').addEventListener('click', () => {
+  mistakeBook.showModal();
+  updateStudyTools();
+});
+homeStartNew.addEventListener('click', () => openHomeRound('new', '新词学习', newEntries()));
+homeStartReview.addEventListener('click', () => openHomeRound('learned', '已学复习', learnedReviewEntries()));
+reviewButton.addEventListener('click', () => session.kind === 'regular' ? startReview() : resumePractice());
+todayButton.addEventListener('click', startTodayReview);
+byId('start-scene').addEventListener('click', () => startScene(sceneSelect.value));
+reviewFromBook.addEventListener('click', () => {
+  mistakeBook.close();
+  if (session.kind !== 'mistakes' || session.index === session.entries.length) startReview();
+  else byId('kana').focus();
+});
+byId('recognition-restart').addEventListener('click', () => {
+  if (session.kind === 'regular') startPractice(true);
+  else if (session.kind === 'scene') startScene(session.label);
+  else if (session.kind === 'mistakes' && mistakeEntries().length) startReview();
+  else if (session.kind === 'scheduled' && dueEntries().length) startTodayReview();
+  else if (session.kind === 'new' || session.kind === 'learned') {
+    const {kind, label} = session;
+    const entries = kind === 'new' ? newEntries() : dueEntries().slice(0, ROUND_SIZE);
+    if (entries.length) startExtra(entries, kind, label);
+    else switchView('home');
+  }
+  else resumePractice();
+});
+window.addEventListener('recognition-mistakes-changed', updateStudyTools);
+window.addEventListener('study-home-opened', updateStudyTools);
+window.addEventListener('focus', updateStudyTools);
+window.setInterval(updateStudyTools, 60_000);
+startPractice();
 }
 </script>
 </body>
