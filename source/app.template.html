@@ -86,6 +86,15 @@ progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
 progress::-moz-progress-bar{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
 .prompt{--focus:#edb6cc;min-height:clamp(160px,24svh,238px);padding:30px 20px;display:grid;align-content:center;gap:10px;text-align:center;color:#f4f8ff;background:radial-gradient(ellipse at top right,#355979 0%,transparent 67%),linear-gradient(135deg,var(--navy),#213d5b);border:1px solid #244462;border-radius:19px;box-shadow:0 12px 29px #172f502e}
+.recognition-form .prompt{padding-inline:56px}
+#recognition-favorite{
+  position:absolute;inset-block-start:8px;inset-inline-end:8px;
+  display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+  --button-bg:#2b4767;--button-text:#eef5fe;--button-border:#587391;
+  --hover-bg:#3b5a7b;--hover-border:#83a0bc;
+}
+#recognition-favorite.saved{--button-text:#ffdb8e}
+#recognition-favorite.saved svg{fill:currentColor}
 .prompt .kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(33px,7vw,56px);line-height:1.2;overflow-wrap:anywhere;color:inherit}
 .context{color:#d9e7f7;font-size:16px}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
@@ -407,6 +416,7 @@ __DICTATION_ICONS__
   <progress id="progress" aria-label="本轮答题进度"></progress>
   <form id="training" class="recognition-form">
     <section class="prompt spotlight" lang="ja" aria-labelledby="kana">
+      <button type="button" class="icon-btn" id="recognition-favorite" lang="zh-CN" aria-label="收藏当前单词" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
       <h2 class="kana" id="kana" tabindex="-1"></h2>
       <p class="context" id="context" hidden></p>
     </section>
@@ -768,6 +778,7 @@ const training = byId('training');
 const summary = byId('recognition-summary');
 const emptyRound = byId('recognition-empty');
 const markFamiliar = byId('recognition-familiar');
+const favoriteWord = byId('recognition-favorite');
 const submit = byId('submit');
 const next = byId('recognition-next');
 const mistakeBook = byId('recognition-mistakes');
@@ -958,12 +969,17 @@ function updateProgress() {
   byId('progress').value = answered;
   for (const counter of training.querySelectorAll('[data-round-score]')) counter.textContent = scores[counter.dataset.roundScore];
   updateFamiliarControl();
+  updateRecognitionFavorite();
 }
 
 function updateFamiliarControl() {
   const entry = session.entries[session.index];
   markFamiliar.disabled = !entry;
   syncFamiliarButton(markFamiliar, entry?.id);
+}
+
+function updateRecognitionFavorite() {
+  syncFavoriteButton(favoriteWord, session.entries[session.index]?.id);
 }
 
 function showQuestion(focus) {
@@ -1215,6 +1231,8 @@ byId('mistake-book-open').addEventListener('click', openMistakeBook);
 byId('home-mistakes').addEventListener('click', openMistakeBook);
 byId('home-familiar').addEventListener('click', openFamiliarList);
 byId('recognition-open-familiar').addEventListener('click', openFamiliarList);
+favoriteWord.addEventListener('click', () => toggleFavorite(session.entries[session.index]?.id));
+window.addEventListener('favorites-changed', updateRecognitionFavorite);
 markFamiliar.addEventListener('click', () => {
   const entry = session.entries[session.index];
   if (entry) toggleFamiliar(entry.id);

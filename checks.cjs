@@ -33,6 +33,22 @@ check('(() => { const duplicate=[...familiarCanonical].find(([id, canonical])=>i
 assert.throws(()=>run('validateBackup({...backup,data:{...backup.data,recognitionSchedule:{[BASE_WORDS[0].id]:{step:-1,dueDay:20000,updatedAt:100}}}})'));count++;
 run('state.recognitionSchedule[BASE_WORDS[0].id]={step:2,dueDay:20002,updatedAt:200};mergeRecognitionProgress({recognitionSchedule:{[BASE_WORDS[0].id]:{step:1,dueDay:20000,updatedAt:100}}})');
 check('state.recognitionSchedule[BASE_WORDS[0].id].step',2);
+let serialized=null;
+const favoriteEvents=[];
+ctx.localStorage={getItem:()=>serialized,setItem:(key,value)=>{
+  assert.equal(key,'kotoba-bjt-v1');
+  serialized=value;
+}};
+ctx.window={dispatchEvent:event=>favoriteEvents.push(event.type)};
+ctx.Event=Event;
+run('state.favorites=[BASE_WORDS[1].id];state.notes[BASE_WORDS[1].id]="existing note";save()');
+const beforeFavorite=JSON.parse(serialized);
+run('toggleFavorite(BASE_WORDS[0].id)');
+assert.deepEqual(JSON.parse(serialized),{...beforeFavorite,favorites:[data[1].id,data[0].id]});
+run('toggleFavorite(BASE_WORDS[0].id);toggleFavorite("missing")');
+assert.deepEqual(JSON.parse(serialized),beforeFavorite);
+assert.deepEqual(favoriteEvents,['favorites-changed','favorites-changed']);
+count+=3;
 assert.equal(data.length,1500);assert.equal(new Set(data.map(w=>w.id)).size,1500);assert.equal(new Set(data.map(w=>w.page)).size,27);for(const w of data)for(const k of ['word','kana','meaning'])assert(w[k].trim());
 console.log(`${count} behavior checks passed; all 1500 records and 27 source pages validated.`);
 
@@ -75,6 +91,7 @@ assert.match(html, /data-view="practice">听写练习<\/button>/);
 assert.match(html, /<section id="practice" hidden>/);
 assert.match(html, /data-view="home" aria-current="page"/);
 assert.match(html, /<section id="recognition-panel" hidden>/);
+assert.match(html, /<button type="button"[^>]*id="recognition-favorite"[^>]*aria-pressed="false"/);
 assert.deepEqual(data, JSON.parse(fs.readFileSync('dist/vocab.json', 'utf8')));
 
 const recognitionLogic = html.split('<script>').at(-1).split('\nconst ROUND_SIZE')[0].replace(/\r?\n\{\r?\n/, '\n');

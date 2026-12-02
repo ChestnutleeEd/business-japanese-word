@@ -1,9 +1,9 @@
 'use strict';
 
-const VERSION = '94da43ff3900d07d4f701f19';
+const VERSION = '55ed6a9eda6540c408fda0e2';
 const CORE = {
-  "index.html": "sha256-w2aOcQCWgYQeqV76CU5qyontnYeeEDiKdNCpq/AqsDo=",
-  "dictation.html": "sha256-6U9Ehcu8F7W18EYrr4kOaG+wbYucdxHA5qIbtE66law=",
+  "index.html": "sha256-ZucQbAPJf8b5sBF6hTJ6PWwiZS8iubC3ftbFiAnCuFE=",
+  "dictation.html": "sha256-lP1swhSr4cOWsd3dsy4bcZ9LP1n/Mj2SavcBBXT3Bic=",
   "manifest.webmanifest": "sha256-95zNGBb03TZj5vsK9Foruki6Uj5Iw2PftX8Zg7U6s2Y=",
   "assets/apple-touch-icon.png": "sha256-DdjTNsP773Lg1gx4SCQcFFfp7vWkV/ONU7Tg9Q7LPN8=",
   "assets/icon-192.png": "sha256-8/H1YOXXdzkXopO3wL12aDqGLkV4JdHVvHGeWahL6Rs=",

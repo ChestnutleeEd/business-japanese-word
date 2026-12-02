@@ -91,6 +91,15 @@ progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
 progress::-moz-progress-bar{background:var(--progress-fill,var(--primary));border-radius:10px;transition:width 240ms ease-out}
 .prompt{--focus:#edb6cc;min-height:clamp(160px,24svh,238px);padding:30px 20px;display:grid;align-content:center;gap:10px;text-align:center;color:#f4f8ff;background:radial-gradient(ellipse at top right,#355979 0%,transparent 67%),linear-gradient(135deg,var(--navy),#213d5b);border:1px solid #244462;border-radius:19px;box-shadow:0 12px 29px #172f502e}
+.recognition-form .prompt{padding-inline:56px}
+#recognition-favorite{
+  position:absolute;inset-block-start:8px;inset-inline-end:8px;
+  display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+  --button-bg:#2b4767;--button-text:#eef5fe;--button-border:#587391;
+  --hover-bg:#3b5a7b;--hover-border:#83a0bc;
+}
+#recognition-favorite.saved{--button-text:#ffdb8e}
+#recognition-favorite.saved svg{fill:currentColor}
 .prompt .kana{font-family:"Yu Gothic","Hiragino Sans",sans-serif;font-size:clamp(33px,7vw,56px);line-height:1.2;overflow-wrap:anywhere;color:inherit}
 .context{color:#d9e7f7;font-size:16px}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
@@ -423,6 +432,7 @@ main{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
   <progress id="progress" aria-label="本轮答题进度"></progress>
   <form id="training" class="recognition-form">
     <section class="prompt spotlight" lang="ja" aria-labelledby="kana">
+      <button type="button" class="icon-btn" id="recognition-favorite" lang="zh-CN" aria-label="收藏当前单词" aria-pressed="false"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
       <h2 class="kana" id="kana" tabindex="-1"></h2>
       <p class="context" id="context" hidden></p>
     </section>
@@ -752,8 +762,33 @@ function renderCard(){stopAudio();$('practice-group').value=group;$$('[data-mode
  if(index>=queue.length){const c=results.filter(r=>r.clean).length;$('summary').innerHTML=`<span class="pill">本轮练习完成</span><h2>每一次回想，都在加深记忆。</h2><div class="summary-number">${c}<span style="font-size:22px;color:var(--muted)"> / ${results.length}</span></div><p>独立拼写正确 ${c} 个 · 需要再练 ${results.length-c} 个<br>提示后答对也会保留复习记录。</p><button class="btn primary" id="restart">再练一轮</button> <button class="btn" id="review-wrong">复习错词</button>`;$('restart').onclick=()=>newSession(true);$('review-wrong').onclick=()=>{mode='mistakes';newSession(true)};return}
  const w=current();setText('card-topic',w.group);updateDictationPosition();$('audio-caption').textContent=recognitionPanel?'':'点击播放，跟随声音回想日语词汇';renderWord(w);$('source-link').textContent=`PDF ${w.page} 页 · 核对原书`;updateStar();syncFamiliarButton($('dictation-familiar'),w.id);if(revealed)showAnswer(results[results.length-1],false)}
 function renderWord(w){$('answer-kana').textContent=w.kana;$('answer-word').textContent=w.word;$('answer-meaning').textContent=w.meaning;$('source-link').href=sourcePage(w.page)}
-function updateStar(){const w=current();if(!w)return;let saved=state.favorites.includes(w.id);$('favorite-current').classList.toggle('saved',saved);$('favorite-current').setAttribute('aria-pressed',String(saved));$('favorite-current').querySelector('span').textContent=saved?'已收藏':recognitionPanel?'收藏':'收藏到笔记本'}
-function toggleFavorite(id){if(!byId[id])return;const has=state.favorites.includes(id);state.favorites=has?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();setText('nav-fav',state.favorites.length);updateStar();if(view==='library'||view==='notebook')renderList();toast(has?'已从收藏笔记本移除':'已收藏到笔记本')}
+function syncFavoriteButton(button,id){
+ const saved=state.favorites.includes(id);
+ button.classList.toggle('saved',saved);
+ button.setAttribute('aria-pressed',String(saved));
+ return saved;
+}
+function updateStar(){
+ const w=current();
+ if(!w)return;
+ const button=$('favorite-current');
+ const saved=syncFavoriteButton(button,w.id);
+ button.querySelector('span').textContent=saved?'已收藏':recognitionPanel?'收藏':'收藏到笔记本';
+}
+function updateFavoriteButtons(){
+ updateStar();
+ if(recognitionPanel)window.dispatchEvent(new Event('favorites-changed'));
+}
+function toggleFavorite(id){
+ if(!wordIds.has(id))return;
+ const has=state.favorites.includes(id);
+ state.favorites=has?state.favorites.filter(x=>x!==id):[...state.favorites,id];
+ save();
+ setText('nav-fav',state.favorites.length);
+ updateFavoriteButtons();
+ if(isListView())renderList();
+ if(!unsaved)toast(has?'已从收藏笔记本移除':'已收藏到笔记本');
+}
 function normalize(s){return String(s).normalize('NFKC').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・･、，。,.!！?？「」『』“”"']/g,'').trim()}
 function variants(s){const out=[s];const noOptional=s.replace(/[（(]する[）)]/g,'');out.push(noOptional);if(noOptional!==s)out.push(noOptional+'する');return out.flatMap(v=>v.split(/[／/]/)).map(normalize).filter(Boolean)}
 function isCorrect(value,w){const valid=[...variants(w.word),...(w.aliases||[]).flatMap(variants),...(w.suru?[normalize(w.word+"する")]:[])];if(state.settings.allowKana)valid.push(...variants(w.kana),...(w.suru?[normalize(w.kana+"する")]:[]),...(w.kanaAliases||[]).flatMap(variants));return valid.includes(normalize(value))}
@@ -1004,7 +1039,7 @@ function applyStoredState(next,{imported=false,replace=false}={}){
  }else if(oldFamiliar!==JSON.stringify(state.familiar)){
    pruneDictationQueue();
  }
- if(current())updateStar();
+ updateFavoriteButtons();
  if(isListView())renderList();
  $('input-state').textContent=state.settings.allowKana?'日语 / 假名均可':'仅日语原词';
  syncSettings();
@@ -1399,6 +1434,7 @@ const training = byId('training');
 const summary = byId('recognition-summary');
 const emptyRound = byId('recognition-empty');
 const markFamiliar = byId('recognition-familiar');
+const favoriteWord = byId('recognition-favorite');
 const submit = byId('submit');
 const next = byId('recognition-next');
 const mistakeBook = byId('recognition-mistakes');
@@ -1589,12 +1625,17 @@ function updateProgress() {
   byId('progress').value = answered;
   for (const counter of training.querySelectorAll('[data-round-score]')) counter.textContent = scores[counter.dataset.roundScore];
   updateFamiliarControl();
+  updateRecognitionFavorite();
 }
 
 function updateFamiliarControl() {
   const entry = session.entries[session.index];
   markFamiliar.disabled = !entry;
   syncFamiliarButton(markFamiliar, entry?.id);
+}
+
+function updateRecognitionFavorite() {
+  syncFavoriteButton(favoriteWord, session.entries[session.index]?.id);
 }
 
 function showQuestion(focus) {
@@ -1846,6 +1887,8 @@ byId('mistake-book-open').addEventListener('click', openMistakeBook);
 byId('home-mistakes').addEventListener('click', openMistakeBook);
 byId('home-familiar').addEventListener('click', openFamiliarList);
 byId('recognition-open-familiar').addEventListener('click', openFamiliarList);
+favoriteWord.addEventListener('click', () => toggleFavorite(session.entries[session.index]?.id));
+window.addEventListener('favorites-changed', updateRecognitionFavorite);
 markFamiliar.addEventListener('click', () => {
   const entry = session.entries[session.index];
   if (entry) toggleFamiliar(entry.id);
@@ -1893,7 +1936,7 @@ window.setInterval(updateStudyTools, 60_000);
 startPractice();
 }
 </script>
-<script id="pwa-script" data-release="94da43ff3900d07d4f701f19">
+<script id="pwa-script" data-release="55ed6a9eda6540c408fda0e2">
 (() => {
   if (!isSecureContext || !/^https?:$/.test(location.protocol)) return;
   const manifest = document.querySelector('link[rel="manifest"]');
