@@ -1,3 +1,21 @@
 __pycache__/
 .DS_Store
 *.pyc
+
+# Local development and browser tests
+node_modules/
+.venv/
+.pytest_cache/
+.cache/
+test-results/
+playwright-report/
+playwright/.cache/
+*.tmp
+*.log
+Thumbs.db
+
+# Personal study data and exported backups
+/backups/
+/local-data/
+ことば-笔记本-*.json
+*.backup.json

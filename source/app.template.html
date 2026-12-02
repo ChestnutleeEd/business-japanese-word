@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#112942">
+__PWA_HEAD__
 <title>BJT · 商务日语</title>
 <style>
 :root{
@@ -313,6 +314,29 @@ a{color:var(--primary);text-underline-offset:3px}
   button:is(.action-primary,.text-button,.btn,.favorite,.icon-btn,.back-top):hover:not(:disabled),.option:hover:not(:has(:disabled)){transform:none}
   .spotlight::before{content:none}
 }
+.app-bar{padding-top:env(safe-area-inset-top)}
+.shell{width:min(100% - max(20px,env(safe-area-inset-left)) - max(20px,env(safe-area-inset-right)),1560px)}
+main{padding-bottom:calc(46px + env(safe-area-inset-bottom))}
+.back-top{right:max(16px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(20px + env(safe-area-inset-bottom));z-index:6}
+.modal{max-height:min(90dvh,100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);overscroll-behavior:contain;overflow-wrap:anywhere}
+#pwa-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.entry,.hint-box,.answer-row{overflow-wrap:anywhere}
+@media(max-width:650px){
+  html{scroll-padding-top:calc(118px + env(safe-area-inset-top))}
+  .app-nav button,#settings-open,.option,.segmented button,.icon-btn{min-height:44px}
+  .icon-btn{min-width:44px}
+  input:not([type=checkbox]),select,textarea,.select{font-size:16px}
+  #spelling,#meaning-input,.entry-note textarea{scroll-margin-block:12px 28px}
+  .modal{padding:16px}
+  body:has(main :is(input[type=search],input:not([type]),textarea):focus) .app-bar{position:relative}
+  body:has(:is(input[type=search],input:not([type]),textarea):focus) .back-top{visibility:hidden}
+}
+@media(max-width:570px){main{padding-bottom:calc(30px + env(safe-area-inset-bottom))}}
+@media(max-width:375px){
+  .shell{width:calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)))}
+  .app-nav button{flex-basis:0;min-width:0;white-space:normal;padding-inline:1px;line-height:1.25}
+}
 </style>
 </head>
 <body data-source-pdf="__SOURCE_PDF__">
@@ -331,6 +355,11 @@ __DICTATION_ICONS__
 </div>
 </header>
 <main class="shell">
+  <div id="storage-warning" class="banner" role="alert" hidden></div>
+  <div id="pwa-notice" class="banner" hidden>
+    <span role="status">有新版本可用</span>
+    <button id="pwa-update" class="text-button" type="button">更新并重新打开</button>
+  </div>
   <div class="section-heading">
     <h1 id="page-title" tabindex="-1">学习首页</h1>
     <span class="count" id="count" hidden></span>
@@ -1221,15 +1250,18 @@ byId('recognition-restart').addEventListener('click', () => {
 window.addEventListener('recognition-mistakes-changed', updateStudyTools);
 window.addEventListener('familiar-words-changed', syncFamiliarRounds);
 window.addEventListener('study-home-opened', updateStudyTools);
-window.addEventListener('study-progress-reset', () => {
+function resetRecognitionRound(){
   deck = [...newWordOrder];
   regularSession = null;
   startPractice();
-});
+}
+window.addEventListener('study-progress-reset', resetRecognitionRound);
+window.addEventListener('study-progress-restored', resetRecognitionRound);
 window.addEventListener('focus', updateStudyTools);
 window.setInterval(updateStudyTools, 60_000);
 startPractice();
 }
 </script>
+__PWA_SCRIPT__
 </body>
 </html>

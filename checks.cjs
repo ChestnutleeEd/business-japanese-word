@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('node:path');
 const html=fs.readFileSync('index.html','utf8'),data=JSON.parse(html.match(/<script id="vocabulary" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const script=html.match(/<script id="dictation-script">([\s\S]*?)<\/script>/)[1],prefix=script.split("\n$$('[data-view]').forEach")[0];
 const ctx={document:{getElementById:()=>({textContent:JSON.stringify(data)})},localStorage:{getItem:()=>null},console,setTimeout,clearTimeout};vm.createContext(ctx);vm.runInContext(prefix,ctx);
@@ -11,6 +11,16 @@ ctx.testWord=data.find(w=>w.aliases?.length);check('isCorrect(testWord.aliases[0
 ctx.backup={format:'kotoba-bjt-backup',version:1,data:{favorites:[data[0].id],notes:{[data[0].id]:'test'},edits:{},history:{}}};check('validateBackup(backup).favorites.length',1);
 check('validateBackup({...backup,data:{...backup.data,recognitionMistakes:[BASE_WORDS[0].id]}}).recognitionMistakes[0]',data[0].id);
 for(const expr of ['validateBackup({format:"wrong"})','validateBackup({...backup,data:{...backup.data,favorites:["missing"]}})','validateBackup({...backup,data:{...backup.data,session:{queue:["missing"],index:0,results:[]}}})']){assert.throws(()=>run(expr));count++}
+for(const malformed of [
+  '{...backup.data,settings:{rate:"0.85"}}',
+  '{...backup.data,history:{[BASE_WORDS[0].id]:null}}',
+  '{...backup.data,session:{queue:[BASE_WORDS[0].id],index:0,results:[],revealed:true}}',
+  '{...backup.data,session:{queue:[],index:0,results:[null]}}',
+  '{...backup.data,edits:{[BASE_WORDS[0].id]:{word:"",kana:"あ",meaning:"字"}}}',
+]){
+  assert.throws(()=>run(`validateBackup({...backup,data:${malformed}})`));
+  count++;
+}
 assert.throws(()=>run('validateBackup({...backup,data:{...backup.data,recognitionMistakes:["missing"]}})'));count++;
 check('validateBackup({...backup,data:{...backup.data,recognitionSchedule:{[BASE_WORDS[0].id]:{step:1,dueDay:20000,updatedAt:100}}}}).recognitionSchedule[BASE_WORDS[0].id].step',1);
 check('validateBackup({...backup,data:{...backup.data,familiar:[BASE_WORDS[0].id]}}).familiar[0]',data[0].id);
@@ -27,9 +37,38 @@ assert.equal(data.length,1500);assert.equal(new Set(data.map(w=>w.id)).size,1500
 console.log(`${count} behavior checks passed; all 1500 records and 27 source pages validated.`);
 
 const web = fs.readFileSync('dist/index.html', 'utf8');
-assert.equal(web, html.replace('data-source-pdf="dist/source.pdf"', 'data-source-pdf="source.pdf"')
-  .replace("url('dist/assets/learning-desk.webp')", "url('assets/learning-desk.webp')")
-  .replace("url('dist/assets/review-flashcards.webp')", "url('assets/review-flashcards.webp')"));
+assert.equal(web.replace(/(?:<(?:link rel="(?:manifest|apple-touch-icon|icon)"|meta name="apple-mobile-web-app)[^>]*>\n)+/g,'\n')
+  .replace(/<script id="pwa-script"[^>]*>[\s\S]*?<\/script>/,'')
+  .replace(/\.webp\?v=[a-f0-9]+/g,'.webp'), html.replace('data-source-pdf="dist/source.pdf"', 'data-source-pdf="source.pdf"')
+  .replaceAll("url('dist/assets/", "url('assets/"));
+const manifest = JSON.parse(fs.readFileSync('dist/manifest.webmanifest', 'utf8'));
+const scope = 'https://example.com/business-japanese-word/';
+assert.equal(manifest.display,'standalone');
+for(const key of ['id','scope','start_url'])assert.equal(new URL(manifest[key],scope).href,scope);
+assert(manifest.icons.some(icon=>icon.purpose==='maskable'));
+for(const icon of [...manifest.icons,{src:'assets/apple-touch-icon.png',sizes:'180x180'}]){
+  const png=fs.readFileSync('dist/'+icon.src);
+  const size=Number(icon.sizes.split('x')[0]);
+  assert.equal(png.readUInt32BE(16),size);
+  assert.equal(png.readUInt32BE(20),size);
+}
+const worker=fs.readFileSync('dist/sw.js','utf8');
+const core=JSON.parse(worker.match(/const CORE = (\{[\s\S]*?\});/)[1]);
+const {createHash}=require('crypto');
+for(const [url,integrity] of Object.entries(core)){
+  const hash=createHash('sha256').update(fs.readFileSync('dist/'+url.split('?')[0])).digest('base64');
+  assert.equal(integrity,'sha256-'+hash,url);
+}
+assert(!Object.hasOwn(core,'source.pdf'));
+assert.equal(worker.match(/const VERSION = '([a-f0-9]+)'/)[1],web.match(/data-release="([a-f0-9]+)"/)[1]);
+const publicFiles = [...Object.keys(core).map(url => url.split('?')[0]), 'source.pdf', 'sw.js', 'vocab.json'];
+const distEntries = fs.readdirSync('dist', {recursive:true, withFileTypes:true});
+assert(distEntries.every(entry => entry.isFile() || entry.isDirectory()), 'dist must contain only regular files and directories');
+const actualFiles = distEntries.filter(entry => entry.isFile()).map(entry =>
+  path.relative('dist', path.join(entry.parentPath, entry.name)).split(path.sep).join('/')
+);
+assert.deepEqual(actualFiles.sort(), publicFiles.sort(), 'Review the public file list before adding files to dist');
+console.log(`Pages inventory checked for ${actualFiles.length} public files.`);
 assert(fs.existsSync('dist/assets/learning-desk.webp'));
 assert(fs.existsSync('dist/assets/review-flashcards.webp'));
 assert.match(html, /data-view="practice">听写练习<\/button>/);

@@ -28,7 +28,41 @@
 <section id="practice" class="workspace"><div class="practice-column"><div class="toolbar"><div class="segmented" role="group" aria-label="练习范围"><button data-mode="all" class="selected">全部词汇</button><button data-mode="favorites">只练收藏</button><button data-mode="mistakes">复习错词</button></div><select id="practice-group" class="select" aria-label="练习分类"><option value="">所有分类</option></select></div><div id="speech-warning" class="banner" hidden></div><div class="card" id="study-card"><div class="card-head"><span id="card-topic">基础商务词汇</span><span id="card-counter">准备开始</span></div><div class="study-body" id="study-body"><div id="result-status" role="status" aria-live="polite" hidden></div><div class="meaning-feedback" id="meaning-feedback" role="status" aria-live="polite" hidden></div><div class="audio-area"><button class="listen" id="listen" aria-label="播放当前日语单词"><svg><use href="#i-speaker"/></svg></button><p class="audio-title">听一听，这是哪个单词？</p><div class="audio-caption" id="audio-caption">点击播放，跟随声音回想日语词汇</div><div class="audio-meta"><button id="slow-play" class="text-button">慢速再听</button><span class="tiny" id="rate-caption">0.85× 语速</span></div></div><div class="answer-field"><label for="spelling"><span>写下你听到的单词</span><span id="input-state">日语 / 假名均可</span></label><input id="spelling" lang="ja" placeholder="在这里输入日语或假名…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="input-help"><div class="input-foot" id="input-help">支持日语输入法 · Enter 提交 · 作答前不会显示词义</div></div><div class="answer-field meaning-field"><label for="meaning-input"><span>写下这个单词的中文意思</span><span>选填</span></label><input id="meaning-input" lang="zh-CN" placeholder="输入你记得的中文意思…" autocomplete="off" spellcheck="false" aria-describedby="meaning-help"><div class="input-foot" id="meaning-help">写一个你记得的释义即可 · 提交后对照参考中文</div></div><div class="hint-box" id="hint-box" hidden><div class="hint-options"><button id="hint-kana">查看假名</button><button id="hint-meaning">查看中文</button></div><p id="hint-text" aria-live="polite"></p></div><div class="actions"><button id="forget" class="btn soft"><svg><use href="#i-refresh"/></svg>忘记了</button><button id="hint" class="btn soft"><svg><use href="#i-hint"/></svg>提示</button><button id="complete" class="btn primary"><svg><use href="#i-check"/></svg>完成</button></div></div><div class="answer" id="answer" hidden><div class="answer-row"><div><div class="kana" id="answer-kana" lang="ja"></div><div class="word" id="answer-word" lang="ja"></div></div><button id="favorite-current" class="favorite" aria-pressed="false"><svg><use href="#i-star"/></svg><span>收藏到笔记本</span></button><button type="button" id="dictation-familiar" class="text-button" aria-pressed="false">标为已熟悉</button></div><div class="meaning" id="answer-meaning"></div><div class="answer-tools"><a id="source-link" class="source-link" href="source.pdf" target="_blank" rel="noopener">核对原书</a><button id="next" class="btn primary">下一个单词</button></div></div></div><div id="empty-practice" class="card empty" hidden></div><div id="summary" class="card summary" hidden></div><div class="practice-footer"><span>不赶进度，每记住一个都算数。</span><button id="shuffle">打乱顺序</button></div></div><aside class="aside"><div class="panel"><h2 class="panel-title"><svg><use href="#i-book"/></svg>这一轮的积累</h2><div class="progress-content"><div class="study-progress"><span id="done-count">0</span> <small>/ <span id="queue-count">0</span></small></div><div class="progress-wrap"><div class="progress-track"><span id="progress-fill"></span></div><div class="tiny">每完成一个，离熟悉更近一步</div></div></div><div class="stat-row"><span>独立拼写正确</span><strong id="correct-count">0</strong></div><div class="stat-row"><span>还需要再练</span><strong id="wrong-count">0</strong></div><div class="stat-row"><span>正确率</span><strong id="accuracy">—</strong></div></div><div class="panel"><h2 class="panel-title">一个词，三步记住</h2><div class="rule"><span class="rule-index">1</span><div><strong>专心听声音</strong><p>先听单词，试着在脑海中拼写。</p></div></div><div class="rule"><span class="rule-index">2</span><div><strong>动手写下来</strong><p>需要帮助时，选择假名或中文提示。</p></div></div><div class="rule"><span class="rule-index">3</span><div><strong>让生词有归处</strong><p>收藏还不熟悉的词，留给下一次复习。</p></div></div></div><div class="panel note-panel"><p>今天多记住一个，<br>下次就少犹豫一次。</p><span class="tiny" id="total-note">你的商务日语词汇库</span></div></aside></section>
 <section id="list-section" class="list-section" hidden><div class="list-controls"><div class="segmented" id="library-scope" role="group" aria-label="词库范围"><button type="button" id="library-all" aria-pressed="true">全部</button><button type="button" id="library-familiar" aria-pressed="false">已熟悉</button></div><div class="search"><input id="search" type="search" placeholder="搜索日语、假名、中文或笔记…" aria-label="搜索词汇"></div><select id="list-group" class="select" aria-label="词库分类"><option value="">所有分类</option></select><select id="list-page-filter" class="select" aria-label="来源 PDF 页"><option value="">全部来源页</option></select></div><div class="list-summary"><p id="list-count"></p><button id="practice-notebook" class="btn primary" hidden>开始收藏听写</button></div><div class="card" id="entries"></div><div class="pagination" id="pagination"></div><p class="bottom-info">词汇来自 PDF 第 224–250 页。扫描文字整理后可能仍有个别识别或读音差异，可点编辑按钮在本机修订。收藏、学习进度和笔记保存在当前浏览器；换设备前请在学习设置中导出备份。</p></section>
 </main></div>
-<dialog class="modal" id="settings"><div class="modal-header"><h2>学习设置</h2><button class="icon-btn" data-close="settings" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div><label for="voice">日语发音</label><select id="voice" class="select"></select><p id="voice-help">使用设备提供的日语朗读。若听不到声音，请确认音量并安装日语语音。</p><label for="rate">朗读语速 <span id="rate-value">0.85×</span></label><input id="rate" type="range" min="0.5" max="1.2" step="0.05" value="0.85" style="width:100%;accent-color:var(--primary)"><div class="switchline"><span>切换到下一词时自动播放</span><input id="autoplay" type="checkbox" checked aria-label="切换到下一词时自动播放"></div><div class="switchline"><span>允许使用假名作答</span><input id="allow-kana" type="checkbox" checked aria-label="允许使用假名作答"></div><hr><h3 style="font-size:16px">笔记本与进度备份</h3><p>只保存在当前浏览器，不会自动跨设备同步。建议定期下载备份，也可导入到其他设备。</p><div class="row"><button id="export" class="btn">导出备份</button><button id="import" class="btn">导入备份</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><p id="storage-status" role="status"></p><hr><button type="button" class="btn danger-outline" id="reset-progress-open" aria-haspopup="dialog">重置学习进度</button></dialog>
+
+<dialog class="modal" id="settings" aria-labelledby="settings-heading">
+  <div class="modal-header"><h2 id="settings-heading">学习设置</h2><button class="icon-btn" data-close="settings" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div>
+  <label for="voice">日语发音</label><select id="voice" class="select"></select>
+  <p id="voice-help">离线朗读需要设备已下载日语语音。</p>
+  <label for="rate">朗读语速 <span id="rate-value">0.85×</span></label>
+  <input id="rate" type="range" min="0.5" max="1.2" step="0.05" value="0.85" style="width:100%;accent-color:var(--primary)">
+  <div class="switchline"><span>切换到下一词时自动播放</span><input id="autoplay" type="checkbox" checked aria-label="切换到下一词时自动播放"></div>
+  <div class="switchline"><span>允许使用假名作答</span><input id="allow-kana" type="checkbox" checked aria-label="允许使用假名作答"></div>
+  <hr>
+  <h3 style="font-size:16px">笔记本与进度备份</h3>
+  <p>学习记录保存在当前浏览器。清除网站数据可能丢失记录，请定期备份。</p>
+  <div class="row">
+    <button type="button" id="export" class="btn">导出备份</button>
+    <button type="button" id="share-backup" class="btn" hidden>分享备份</button>
+    <button type="button" id="import" class="btn">导入备份</button>
+    <button type="button" id="persist-storage" class="btn" hidden>申请持久存储</button>
+  </div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <p id="storage-status" role="status"></p>
+  <p id="backup-status" role="status"></p>
+  <div id="pwa-install-row" hidden><hr><button id="pwa-install" type="button" class="btn">安装方法</button><p id="pwa-install-guide" hidden></p></div>
+  <p id="pwa-cache-status" role="status"></p>
+  <hr><button type="button" class="btn danger-outline" id="reset-progress-open" aria-haspopup="dialog">重置学习进度</button>
+</dialog>
+<dialog class="modal" id="restore-backup" aria-labelledby="restore-heading" aria-describedby="restore-scope">
+  <div class="modal-header"><h2 id="restore-heading">导入学习备份</h2></div>
+  <p id="restore-scope">合并会保留本机设置，同一词条的笔记、修订和听写历史以备份为准，并载入备份的听写进度。覆盖恢复会替换当前设备的学习记录和设置。</p>
+  <div class="row">
+    <button type="button" class="btn" data-close="restore-backup" autofocus>取消</button>
+    <button type="button" id="merge-backup" class="btn">合并导入</button>
+    <button type="button" id="replace-backup" class="btn danger-outline">覆盖恢复</button>
+  </div>
+  <p id="restore-error" role="alert"></p>
+</dialog>
 <dialog class="modal" id="reset-progress" aria-labelledby="reset-progress-heading" aria-describedby="reset-progress-scope">
   <div class="modal-header"><h2 id="reset-progress-heading">重置学习进度</h2></div>
   <p id="reset-progress-scope">将清空此浏览器中的单词识别、听写、错题和复习记录。收藏、笔记、已熟悉标记、词条修订和设置会保留。</p>
@@ -56,9 +90,23 @@ function sourcePage(page){
 }
 const icon=name=>`<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY='kotoba-bjt-v1';let storageOK=true,previous={};try{previous=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{storageOK=false}
-const defaults={favorites:[],familiar:[],notes:{},edits:{},history:{},recognitionMistakes:[],recognitionSchedule:{},settings:{voice:'',rate:.85,autoplay:true,allowKana:true},session:null};
-let state={...defaults,...previous,settings:{...defaults.settings,...previous.settings}},words=[],byId={},view=recognitionPanel?'home':'practice',listPage=0,editing=null,voices=[],audioStarted=false,toastTimer,composing=false,mode=state.session?.mode||'all',group=state.session?.group||'';
+const KEY='kotoba-bjt-v1';
+const wordIds=new Set(BASE_WORDS.map(word=>word.id));
+const wordGroups=new Set(BASE_WORDS.map(word=>word.group));
+let storageError='', storageSnapshot=null, unreadable=false, unsaved=false, persistent=false;
+let previous={};
+try {
+ storageSnapshot=localStorage.getItem(KEY);
+ if(storageSnapshot!==null)previous=validateLearningData(JSON.parse(storageSnapshot));
+}catch{
+ unreadable=storageSnapshot!==null;
+ storageError=unreadable?'无法读取原记录，请从备份恢复。原记录仍保存在浏览器中。':'浏览器当前无法读取学习记录。';
+}
+function withDefaults(data={}){
+ return {favorites:[],familiar:[],notes:{},edits:{},history:{},recognitionMistakes:[],recognitionSchedule:{},session:null,
+   ...data,settings:{voice:'',rate:.85,autoplay:true,allowKana:true,...data.settings}};
+}
+let state=withDefaults(previous),words=[],byId={},view=recognitionPanel?'home':'practice',listPage=0,editing=null,voices=[],audioStarted=false,toastTimer,composing=false,mode=state.session?.mode||'all',group=state.session?.group||'';
 let queue=[],index=0,results=[],revealed=false,assisted=false,onlyFamiliar=false;
 const familiarCanonical=new Map();
 const firstIdByWord=new Map();
@@ -105,10 +153,42 @@ function toggleFamiliar(id){
  persistSession();
  toast(marked?'已取消熟悉标记':'已标为熟悉');
 }
-function updateStorageStatus(){$('storage-status').textContent=storageOK?'当前设备的更改已自动保存。':'浏览器不允许保存数据，请使用导出备份以免丢失。'}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch{storageOK=false}updateStorageStatus()}
+function updateStorageStatus(){
+ $('storage-status').textContent=storageError||(persistent?'已启用持久存储。学习记录自动保存。':'学习记录自动保存。');
+ const warning=$('storage-warning');
+ if(warning&&warning.textContent!==storageError){
+   warning.hidden=!storageError;
+   warning.textContent=storageError;
+ }
+}
+function writeState(next){
+ if(localStorage.getItem(KEY)!==storageSnapshot)throw new Error('另一个页面已更新记录。请先导出本页需要保留的内容，再刷新并重试。');
+ const serialized=JSON.stringify(next);
+ localStorage.setItem(KEY,serialized);
+ storageSnapshot=serialized;
+ unreadable=false;
+ unsaved=false;
+ storageError='';
+}
+function save(){
+ unsaved=true;
+ try{
+   if(unreadable)throw new Error('原记录无法读取。请先导出本页记录，或从有效备份恢复。');
+   writeState(state);
+ }catch(error){
+   storageError=error.name==='Error'?error.message:'浏览器未能保存更改，请导出备份。';
+ }
+ updateStorageStatus();
+}
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
-function rebuild(){words=BASE_WORDS.map(w=>({...w,...state.edits[w.id],id:w.id,page:w.page,group:w.group}));byId=Object.fromEntries(words.map(w=>[w.id,w]));setText('nav-total',words.length);setText('nav-fav',state.favorites.length);setText('total-note',`${words.length} 个词条，慢慢听、慢慢记。`)}
+function rebuild(){
+ words=BASE_WORDS.map(word=>{
+   const edit=state.edits[word.id];
+   return edit?{...word,word:edit.word,kana:edit.kana,meaning:edit.meaning}:word;
+ });
+ byId=Object.fromEntries(words.map(word=>[word.id,word]));
+ setText('nav-total',words.length);setText('nav-fav',state.favorites.length);setText('total-note',`${words.length} 个词条，慢慢听、慢慢记。`);
+}
 function persistSession(){state.session={mode,group,queue,index,results,revealed,assisted,input:$('spelling').value,meaningInput:$('meaning-input').value};save()}
 function candidates(){return words.filter(w=>!isFamiliar(w.id)&&(!group||w.group===group)&&(mode!=='favorites'||state.favorites.includes(w.id))&&(mode!=='mistakes'||(state.history[w.id]?.needsReview??((state.history[w.id]?.wrong||0)>0))))}
 function shuffleArray(a){for(let n=a.length-1;n>0;n--){let j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
@@ -142,7 +222,6 @@ function restoreDictationSession(saved){
  if(!same)assisted=false;
  renderCard();
  if(same){$('spelling').value=saved.input||'';$('meaning-input').value=saved.meaningInput||''}
- persistSession();
 }
 function updateDictationPosition(){
  if(!recognitionPanel)$('card-counter').textContent=`第 ${index+1} / ${queue.length} 词`;
@@ -168,10 +247,71 @@ function finish(forgot=false){if(revealed||!current())return;const value=$('spel
 function showAnswer(r,announce=true){$('answer').hidden=false;$('hint-box').hidden=true;$('spelling').disabled=true;$('meaning-input').disabled=true;const meaning=r.meaningInput||'';$('meaning-feedback').hidden=false;$('meaning-feedback').textContent=r.forgot?'中文参考释义已在下方显示。':!meaning?'中文未填写，可对照下方释义加深记忆。':matchesMeaning(meaning,current())?'✓ 中文意思与参考释义匹配。':'中文表述可能不同，请对照下方参考释义自行核对。';['forget','hint','complete'].forEach(id=>$(id).disabled=true);const el=$('result-status');el.hidden=false;el.className='status '+(r.forgot?'neutral':r.correct?'ok':'bad');el.textContent=r.forgot?'没关系，先看答案，再听一遍加深印象。':r.correct?(r.assisted?'✓ 拼写正确 · 借助提示完成，之后再独立练一次。':'✓ 拼写正确！这次记住了。'):'✕ 还差一点 · 对照下面的词汇，再记一次。';if(announce)$('next').focus({preventScroll:true})}
 function showHint(){if(revealed)return;$('hint-box').hidden=false;$('hint-text').textContent='选择一种提示，帮你想起来。'}
 function hint(kind){const w=current();if(!w||revealed)return;assisted=true;$('hint-text').textContent=kind==='kana'?w.kana:w.meaning;persistSession()}
-function next(){if(!revealed)return;index++;revealed=false;assisted=false;$('spelling').value='';$('meaning-input').value='';persistSession();renderCard();if(current()){if(state.settings.autoplay&&audioStarted)play();$('spelling').focus({preventScroll:true})}}
+function next(){if(!revealed)return;index++;revealed=false;assisted=false;$('spelling').value='';$('meaning-input').value='';persistSession();renderCard();if(current()){if(state.settings.autoplay&&audioStarted)play();if(!matchMedia('(pointer:coarse)').matches)$('spelling').focus({preventScroll:true})}}
 function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();$('listen').classList.remove('speaking')}
-function loadVoices(){voices=('speechSynthesis'in window?speechSynthesis.getVoices():[]).filter(v=>/^ja([-_]|$)/i.test(v.lang));const select=$('voice');select.innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} · ${esc(v.lang)}</option>`).join(''):'<option value="">未找到日语语音</option>';if(voices.some(v=>v.voiceURI===state.settings.voice))select.value=state.settings.voice;else if(voices.length)select.value=(voices.find(v=>/Kyoko|O-Ren|Hattori/.test(v.name))||voices[0]).voiceURI;if(!('speechSynthesis'in window)){$('speech-warning').hidden=false;$('speech-warning').textContent='当前浏览器不支持朗读。请改用支持语音合成的 Safari、Chrome 或 Edge。'} }
-function play(slow=false,w=current()){if(!w)return;audioStarted=true;if(!('speechSynthesis'in window)){toast('当前浏览器不支持语音合成，请换用 Safari、Chrome 或 Edge。');return}loadVoices();if(!voices.length){$('speech-warning').hidden=false;$('speech-warning').textContent='未找到日语语音。请在设备的语音设置中安装日语朗读语音，然后重新打开本页。';toast('没有可用的日语语音，请先安装。');return}$('speech-warning').hidden=true;stopAudio();const utterance=new SpeechSynthesisUtterance(w.kana||w.word);utterance.lang='ja-JP';utterance.voice=voices.find(v=>v.voiceURI===state.settings.voice)||voices.find(v=>/Kyoko|O-Ren|Hattori/.test(v.name))||voices[0];utterance.rate=slow?.6:state.settings.rate;utterance.onstart=()=>{if(view==='practice'){$('listen').classList.add('speaking');$('audio-caption').textContent=recognitionPanel?'正在播放…':'正在朗读，仔细听一听…'}};utterance.onend=()=>{$('listen').classList.remove('speaking');$('audio-caption').textContent=recognitionPanel?'':'没听清？可以再听一次。'};utterance.onerror=e=>{$('listen').classList.remove('speaking');if(!['canceled','interrupted'].includes(e.error)){$('speech-warning').hidden=false;$('speech-warning').textContent='朗读暂时失败。请检查日语语音是否已下载，并再次点击播放。'}};speechSynthesis.speak(utterance)}
+function loadVoices(){
+ voices=('speechSynthesis'in window?speechSynthesis.getVoices():[]).filter(v=>/^ja([-_]|$)/i.test(v.lang));
+ const select=$('voice');
+ select.innerHTML=voices.length?voices.map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' · '+esc(v.lang)+'</option>').join(''):'<option value="">未找到日语语音</option>';
+ select.value=(voices.find(v=>v.voiceURI===state.settings.voice)||preferredVoice(voices))?.voiceURI||'';
+}
+function preferredVoice(available){
+ return available.find(v=>/Kyoko|O-Ren|Hattori/.test(v.name))||available[0];
+}
+function speechUnavailable(reason){
+ const message=reason+'可用假名提示继续练习，或切换到单词识别。';
+ const warning=$('speech-warning');
+ warning.hidden=false;
+ warning.textContent=message;
+ if(view!=='practice')toast(reason);
+}
+function play(slow=false,w=current()){
+ if(!w)return;
+ if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){
+   speechUnavailable('当前浏览器无法朗读。');
+   return;
+ }
+ loadVoices();
+ const local=voices.filter(v=>v.localService);
+ const selected=voices.find(v=>v.voiceURI===state.settings.voice);
+ const voice=navigator.onLine===false
+   ? (selected?.localService?selected:preferredVoice(local))
+   : selected||preferredVoice(local)||preferredVoice(voices);
+ if(!voice){
+   speechUnavailable('未找到可用的日语语音，请在系统设置中下载。');
+   return;
+ }
+ audioStarted=true;
+ $('speech-warning').hidden=true;
+ stopAudio();
+ const speak=(currentVoice,canRetry)=>{
+   const utterance=new SpeechSynthesisUtterance(w.kana||w.word);
+   utterance.lang='ja-JP';
+   utterance.voice=currentVoice;
+   utterance.rate=slow?.6:state.settings.rate;
+   utterance.onstart=()=>{
+     if(view==='practice'){
+       $('listen').classList.add('speaking');
+       setText('audio-caption','正在播放…');
+     }
+   };
+   utterance.onend=()=>{
+     $('listen').classList.remove('speaking');
+     setText('audio-caption',recognitionPanel?'':'没听清？可以再听一次。');
+   };
+   utterance.onerror=event=>{
+     $('listen').classList.remove('speaking');
+     if(['canceled','interrupted'].includes(event.error))return;
+     if(canRetry){
+       speak(preferredVoice(local),false);
+       return;
+     }
+     speechUnavailable('朗读失败，请检查日语语音是否已下载。');
+   };
+   try{speechSynthesis.speak(utterance)}catch{speechUnavailable('朗读失败，请检查设备的日语语音设置。')}
+ };
+ speak(voice,!voice.localService&&local.length>0);
+}
 const appTitles={home:'学习首页',recognition:'单词识别',practice:'听写练习',library:'全部词库',notebook:'收藏笔记'};
 function switchView(nextView){
  const changed=nextView!==view;
@@ -228,7 +368,7 @@ function familiarListButton(w){
 }
 function openEdit(id){editing=id;const w=byId[id];$('edit-word').value=w.word;$('edit-kana').value=w.kana;$('edit-meaning').value=w.meaning;$('edit').showModal()}
 function applyProgressReset(saved){
- state={...defaults,...saved,settings:{...defaults.settings,...saved.settings}};
+ state=withDefaults(saved);
  setFamiliarIds(state.familiar);
  mode='all';
  group='';
@@ -247,30 +387,28 @@ function resetLearningProgress(){
  if(!$('reset-progress').open||$('reset-progress-input').value.trim()!=='重置')return;
  let cleared;
  try{
-   const saved=JSON.parse(localStorage.getItem(KEY)||'{}');
+   if(unreadable)throw new Error();
    cleared={
-     ...state,...saved,
+     ...state,
      history:{},session:null,recognitionMistakes:[],recognitionSchedule:{},
-     learningResetAt:Math.max(Date.now(),(saved.learningResetAt||0)+1),
+     learningResetAt:Math.max(Date.now(),(state.learningResetAt||0)+1),
    };
-   localStorage.setItem(KEY,JSON.stringify(cleared));
+   writeState(cleared);
  }catch{
    $('reset-error').textContent='无法保存重置结果，学习进度仍然保留。';
    $('reset-error').hidden=false;
    return;
  }
- storageOK=true;
  applyProgressReset(cleared);
  toast('学习进度已重置。');
 }
-function mergeRecognitionProgress(data){
+function mergeRecognitionProgress(data,target=state){
  if(data.recognitionMistakes){
-   const local=Array.isArray(state.recognitionMistakes)?state.recognitionMistakes:[];
-   state.recognitionMistakes=[...new Set([...local,...data.recognitionMistakes])];
+   target.recognitionMistakes=[...new Set([...target.recognitionMistakes,...data.recognitionMistakes])];
  }
  for(const [id,record] of Object.entries(data.recognitionSchedule||{})){
-   const local=state.recognitionSchedule[id];
-   if(!local||record.updatedAt>local.updatedAt)state.recognitionSchedule[id]=record;
+   const local=target.recognitionSchedule[id];
+   if(!local||record.updatedAt>local.updatedAt)target.recognitionSchedule[id]=record;
  }
 }
 function validRecognitionSchedule(schedule,validIds){
@@ -280,8 +418,122 @@ function validRecognitionSchedule(schedule,validIds){
      Number.isSafeInteger(record.dueDay)&&record.dueDay>=0&&
      Number.isSafeInteger(record.updatedAt)&&record.updatedAt>=0);
 }
-function exportBackup(){const obj={format:'kotoba-bjt-backup',version:1,exportedAt:new Date().toISOString(),data:state};const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`ことば-笔记本-${new Date().toLocaleDateString('sv-SE')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('笔记本与进度备份已导出')}
-function validateBackup(o){if(o?.format!=='kotoba-bjt-backup'||o.version!==1||!o.data||typeof o.data!=='object')throw new Error('这不是有效的ことば备份文件。');const d=o.data,valid=new Set(BASE_WORDS.map(w=>w.id));if(!Array.isArray(d.favorites)||d.favorites.some(id=>!valid.has(id)))throw new Error('备份中的词条与当前词库不匹配。');for(const key of ['notes','edits','history'])if(!d[key]||typeof d[key]!=='object'||Array.isArray(d[key]))throw new Error('备份格式不完整。');if(Object.entries(d.notes).some(([id,v])=>!valid.has(id)||typeof v!=='string'))throw new Error('笔记格式无效。');if(Object.entries(d.edits).some(([id,v])=>!valid.has(id)||!v||['word','kana','meaning'].some(k=>typeof v[k]!=='string'||!v[k].trim())))throw new Error('词条修订格式无效。');if(d.familiar!==undefined&&(!Array.isArray(d.familiar)||d.familiar.some(id=>!valid.has(id))))throw new Error('已熟悉词条格式无效。');if(d.recognitionMistakes!==undefined&&(!Array.isArray(d.recognitionMistakes)||d.recognitionMistakes.some(id=>!valid.has(id))))throw new Error('单词识别错题格式无效。');if(d.recognitionSchedule!==undefined&&!validRecognitionSchedule(d.recognitionSchedule,valid))throw new Error('单词识别复习进度无效。');if(d.session){const q=d.session;if(!Array.isArray(q.queue)||!q.queue.every(id=>valid.has(id))||!Number.isInteger(q.index)||q.index<0||q.index>q.queue.length||!Array.isArray(q.results))throw new Error('备份练习进度无效。')}return d}
+function makeBackup(){
+ const now=new Date();
+ const obj={format:'kotoba-bjt-backup',version:1,exportedAt:now.toISOString(),data:state};
+ return new File([JSON.stringify(obj,null,2)],`ことば-笔记本-${now.toLocaleDateString('sv-SE')}.json`,{type:'application/json'});
+}
+function exportBackup(){
+ const file=makeBackup(),url=URL.createObjectURL(file),a=document.createElement('a');
+ a.href=url;
+ a.download=file.name;
+ document.body.append(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ setText('backup-status','已发起备份下载。');
+}
+function isRecord(value){return value!==null&&typeof value==='object'&&!Array.isArray(value)}
+function nonNegativeInteger(value){return Number.isSafeInteger(value)&&value>=0}
+function optionalFields(record,keys,valid){return keys.every(key=>record[key]===undefined||valid(record[key]))}
+function validateLearningData(data){
+ if(!isRecord(data))throw new Error('备份格式不完整。');
+ const ids=value=>Array.isArray(value)&&value.every(id=>wordIds.has(id));
+ const boolean=value=>typeof value==='boolean',string=value=>typeof value==='string';
+ if(!optionalFields(data,['favorites','familiar','recognitionMistakes'],ids))throw new Error('备份中的词条与当前词库不匹配。');
+ const maps={
+   notes:string,
+   edits:value=>isRecord(value)&&['word','kana','meaning'].every(key=>string(value[key])&&value[key].trim()),
+   history:value=>isRecord(value)&&['attempts','correct','wrong'].every(key=>nonNegativeInteger(value[key]))&&
+     optionalFields(value,['last'],nonNegativeInteger)&&optionalFields(value,['needsReview'],boolean)
+ };
+ for(const [key,valid] of Object.entries(maps)){
+   if(data[key]!==undefined&&(!isRecord(data[key])||!Object.entries(data[key]).every(([id,value])=>wordIds.has(id)&&valid(value)))){
+     throw new Error('备份中的笔记、修订或听写历史格式无效。');
+   }
+ }
+ if(data.recognitionSchedule!==undefined&&!validRecognitionSchedule(data.recognitionSchedule,wordIds))throw new Error('单词识别复习进度无效。');
+ const s=data.settings;
+ if(s!==undefined&&(!isRecord(s)||!optionalFields(s,['voice'],string)||!optionalFields(s,['rate'],rate=>Number.isFinite(rate)&&rate>=.5&&rate<=1.2)||
+    !optionalFields(s,['autoplay','allowKana'],boolean)))throw new Error('学习设置格式无效。');
+ const q=data.session;
+ if(q!==undefined&&q!==null){
+   if(!isRecord(q)||!ids(q.queue)||!nonNegativeInteger(q.index)||q.index>q.queue.length||
+      !optionalFields(q,['mode'],mode=>['all','favorites','mistakes'].includes(mode))||
+      !optionalFields(q,['group'],group=>group===''||wordGroups.has(group))||
+      !optionalFields(q,['revealed','assisted'],boolean)||!optionalFields(q,['input','meaningInput'],string)||
+      !Array.isArray(q.results)||!q.results.every(r=>isRecord(r)&&wordIds.has(r.id)&&
+        optionalFields(r,['correct','clean','assisted','forgot'],boolean)&&optionalFields(r,['input','meaningInput'],string))||
+      (q.revealed&&(q.index===q.queue.length||q.results.at(-1)?.id!==q.queue[q.index])))throw new Error('备份练习进度无效。');
+ }
+ if(!optionalFields(data,['learningResetAt'],nonNegativeInteger))throw new Error('学习记录时间无效。');
+ return data;
+}
+function validateBackup(obj){
+ if(obj?.format!=='kotoba-bjt-backup'||obj.version!==1||!isRecord(obj.data)||
+    !['favorites','notes','edits','history'].every(key=>Object.hasOwn(obj.data,key))||
+    (obj.exportedAt!==undefined&&(typeof obj.exportedAt!=='string'||!Number.isFinite(Date.parse(obj.exportedAt))))){
+   throw new Error('这不是有效的ことば备份文件。');
+ }
+ return validateLearningData(obj.data);
+}
+function applyStoredState(next,{imported=false,replace=false}={}){
+ const sessionChanged=imported||JSON.stringify(state.session)!==JSON.stringify(next.session);
+ const oldFamiliar=JSON.stringify(state.familiar);
+ state=withDefaults(next);
+ setFamiliarIds(state.familiar);
+ rebuild();
+ if(sessionChanged){
+   if(state.session)restoreDictationSession(state.session);
+   else{mode='all';group='';newSession(false,{persist:false});}
+ }else if(oldFamiliar!==JSON.stringify(state.familiar)){
+   pruneDictationQueue();
+ }
+ if(current())updateStar();
+ if(isListView())renderList();
+ $('input-state').textContent=state.settings.allowKana?'日语 / 假名均可':'仅日语原词';
+ syncSettings();
+ updateStorageStatus();
+ if(recognitionPanel){
+   if(replace)window.dispatchEvent(new Event('study-progress-restored'));
+   else if(oldFamiliar!==JSON.stringify(state.familiar))window.dispatchEvent(new Event('familiar-words-changed'));
+   window.dispatchEvent(new Event('recognition-mistakes-changed'));
+ }
+}
+function syncSettings(){
+ const rate=state.settings.rate.toFixed(2)+'×';
+ $('rate').value=state.settings.rate;
+ setText('rate-value',rate);
+ setText('rate-caption',rate+' 语速');
+ $('autoplay').checked=state.settings.autoplay;
+ $('allow-kana').checked=state.settings.allowKana;
+ loadVoices();
+}
+let pendingBackup=null;
+function importBackup(replace){
+ if(!pendingBackup)return;
+ let next;
+ try{
+   if(unreadable&&!replace)throw new Error('原记录无法读取，请选择覆盖恢复。');
+   const {data,snapshot}=pendingBackup;
+   if(storageSnapshot!==snapshot)throw new Error('其他页面已更新记录。请取消并重新选择备份。');
+   next=replace?withDefaults(data):withDefaults({...state,session:data.session??null});
+   if(!replace){
+     for(const key of ['favorites','familiar'])next[key]=[...new Set([...state[key],...(data[key]||[])])];
+     for(const key of ['notes','edits','history'])next[key]={...state[key],...data[key]};
+     next.recognitionSchedule={...state.recognitionSchedule};
+     mergeRecognitionProgress(data,next);
+   }
+   writeState(next);
+ }catch(error){
+   setText('restore-error',error.name==='Error'?error.message:'无法写入备份，原有记录仍保留。');
+   return;
+ }
+ pendingBackup=null;
+ $('restore-backup').close();
+ applyStoredState(next,{imported:true,replace});
+ setText('backup-status',replace?'已恢复学习记录和设置。':'已合并学习记录。');
+}
 $$('[data-view]').forEach(b=>b.onclick=()=>{
  if(b.dataset.view==='library')onlyFamiliar=false;
  switchView(b.dataset.view);
@@ -292,7 +544,69 @@ for(const [id,show] of [['library-all',false],['library-familiar',true]])$(id).o
 $('dictation-familiar').onclick=()=>toggleFamiliar(current()?.id);
 $$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;newSession()});$('practice-group').onchange=e=>{group=e.target.value;newSession()};$('listen').onclick=()=>play();$('slow-play').onclick=()=>play(true);$('forget').onclick=()=>finish(true);$('complete').onclick=()=>finish();$('hint').onclick=showHint;$('hint-kana').onclick=()=>hint('kana');$('hint-meaning').onclick=()=>hint('meaning');$('next').onclick=next;$('favorite-current').onclick=()=>toggleFavorite(current().id);$('shuffle').onclick=()=>{newSession(true);toast('已打乱顺序，开始新的一轮')};$('spelling').addEventListener('compositionstart',()=>composing=true);$('spelling').addEventListener('compositionend',()=>composing=false);$('spelling').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();finish()}});$('spelling').oninput=persistSession;$('meaning-input').oninput=persistSession;$('meaning-input').addEventListener('compositionstart',()=>composing=true);$('meaning-input').addEventListener('compositionend',()=>composing=false);$('meaning-input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();finish()}});
 $('search').oninput=()=>{listPage=0;renderList()};$('list-group').onchange=$('list-page-filter').onchange=()=>{listPage=0;renderList()};$('entries').onclick=e=>{const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;if(b.dataset.action==='speak')play(false,byId[id]);if(b.dataset.action==='favorite')toggleFavorite(id);if(b.dataset.action==='edit')openEdit(id);if(b.dataset.action==='familiar')toggleFamiliar(id)};$('entries').addEventListener('input',e=>{const id=e.target.dataset.note;if(id){state.notes[id]=e.target.value;save()}});$('practice-notebook').onclick=()=>{mode='favorites';group='';switchView('practice');newSession(true)};$('edit-form').onsubmit=e=>{e.preventDefault();const edit={word:$('edit-word').value.trim(),kana:$('edit-kana').value.trim(),meaning:$('edit-meaning').value.trim()};if(Object.values(edit).some(v=>!v)){toast('请填写完整词汇、假名和中文意思。');return}state.edits[editing]=edit;save();rebuild();if(current()){renderWord(current());if(revealed)showAnswer(results.at(-1),false)}renderList();$('edit').close();toast('词条已修订并保存在本机')};
-$('settings-open').onclick=()=>{$('rate').value=state.settings.rate;$('rate-value').textContent=state.settings.rate.toFixed(2)+'×';$('autoplay').checked=state.settings.autoplay;$('allow-kana').checked=state.settings.allowKana;loadVoices();updateStorageStatus();$('settings').showModal()};$$('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('voice').onchange=e=>{state.settings.voice=e.target.value;save()};$('rate').oninput=e=>{state.settings.rate=Number(e.target.value);$('rate-value').textContent=state.settings.rate.toFixed(2)+'×';setText('rate-caption',state.settings.rate.toFixed(2)+'× 语速');save()};$('autoplay').onchange=e=>{state.settings.autoplay=e.target.checked;save()};$('allow-kana').onchange=e=>{state.settings.allowKana=e.target.checked;$('input-state').textContent=e.target.checked?'日语 / 假名均可':'仅日语原词';save()};$('export').onclick=exportBackup;$('import').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5*1024*1024)throw new Error('备份文件过大，请确认文件是否正确。');const resetAt=state.learningResetAt;const data=validateBackup(JSON.parse(await file.text()));if(state.learningResetAt!==resetAt)return;state.favorites=[...new Set([...state.favorites,...data.favorites])];for(const key of ['notes','edits','history'])state[key]={...state[key],...data[key]};mergeRecognitionProgress(data);const knownCount=familiarIds.size;setFamiliarIds([...familiarIds,...(data.familiar||[])]);rebuild();if(data.session)restoreDictationSession(data.session);else newSession();if(familiarIds.size!==knownCount)familiarChanged();else{if(isListView())renderList();if(recognitionPanel)window.dispatchEvent(new Event('recognition-mistakes-changed'));}toast('已导入笔记本、修订与练习进度')}catch(err){toast(err.message||'文件读取失败，请检查备份。')}finally{e.target.value=''}};
+$('settings-open').onclick=()=>{
+ syncSettings();
+ updateStorageStatus();
+ setText('backup-status','');
+ $('settings').showModal();
+};
+$$('[data-close]').forEach(button=>button.onclick=()=>$(button.dataset.close).close());
+$('voice').onchange=e=>{state.settings.voice=e.target.value;save()};
+$('rate').oninput=e=>{
+ state.settings.rate=Number(e.target.value);
+ const rate=state.settings.rate.toFixed(2)+'×';
+ setText('rate-value',rate);
+ setText('rate-caption',rate+' 语速');
+ save();
+};
+$('autoplay').onchange=e=>{state.settings.autoplay=e.target.checked;save()};
+$('allow-kana').onchange=e=>{state.settings.allowKana=e.target.checked;$('input-state').textContent=e.target.checked?'日语 / 假名均可':'仅日语原词';save()};
+$('export').onclick=exportBackup;
+const shareButton=$('share-backup');
+try{shareButton.hidden=!navigator.canShare?.({files:[new File(['{}'],'bjt.json',{type:'application/json'})]})}catch{}
+shareButton.onclick=async()=>{
+ const file=makeBackup();
+ try{await navigator.share({files:[file]})}
+ catch(error){if(error.name!=='AbortError')setText('backup-status','无法分享文件，请使用「导出备份」。')}
+};
+$('import').onclick=()=>$('import-file').click();
+$('import-file').onchange=async e=>{
+ const input=e.target,file=input.files[0];
+ if(!file)return;
+ try{
+   if(file.size>32*1024*1024)throw new Error('备份文件过大，请确认文件是否正确。');
+   const data=validateBackup(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
+   pendingBackup={data,snapshot:storageSnapshot};
+   setText('restore-error','');
+   $('restore-backup').showModal();
+ }catch(error){
+   pendingBackup=null;
+   setText('backup-status',error instanceof SyntaxError?'JSON 文件格式无效。':error.message||'无法读取备份。');
+ }finally{input.value=''}
+};
+$('restore-backup').addEventListener('close',()=>{
+ if(!$('restore-backup').open)pendingBackup=null;
+});
+$('merge-backup').onclick=()=>importBackup(false);
+$('replace-backup').onclick=()=>importBackup(true);
+const storageManager=navigator.storage;
+const persistButton=$('persist-storage');
+if(isSecureContext&&/^https?:$/.test(location.protocol)&&storageManager?.persist){
+ persistButton.hidden=false;
+ storageManager.persisted?.().then(granted=>{
+   persistent=granted;
+   persistButton.hidden=granted;
+   updateStorageStatus();
+ }).catch(()=>{});
+ persistButton.onclick=async()=>{
+   try{
+     persistent=await storageManager.persist();
+     persistButton.hidden=persistent;
+     setText('backup-status',persistent?'':'浏览器未授予持久存储，可以继续导出备份。');
+   }catch{setText('backup-status','无法申请持久存储，可以继续导出备份。')}
+   updateStorageStatus();
+ };
+}
 $('reset-progress-open').addEventListener('click',()=>{
  $('reset-progress-input').value='';
  $('reset-progress-confirm').disabled=true;
@@ -305,14 +619,34 @@ $('reset-progress-input').addEventListener('input',()=>{
 });
 $('reset-progress-confirm').addEventListener('click',resetLearningProgress);
 window.addEventListener('storage',event=>{
- if(event.key!==KEY||!event.newValue)return;
+ if(event.key!==KEY&&event.key!==null)return;
+ let raw;
+ try{
+   if(event.storageArea!==localStorage)return;
+   raw=localStorage.getItem(KEY);
+ }catch{return}
+ if(raw===storageSnapshot)return;
+ if(unsaved||raw===null){
+   storageError='其他页面已更改本地记录。请先导出本页需要保留的内容，再刷新。';
+   updateStorageStatus();
+   return;
+ }
  let saved;
- try{saved=JSON.parse(event.newValue)}catch{return}
- if(saved?.learningResetAt>(state.learningResetAt||0)){applyProgressReset(saved);return}
- const before=[...familiarIds].sort().join(',');
- setFamiliarIds(saved?.familiar);
- if(before!==[...familiarIds].sort().join(','))familiarChanged();
+ try{saved=validateLearningData(JSON.parse(raw))}catch{return}
+ storageSnapshot=raw;
+ unreadable=false;
+ storageError='';
+ if(saved.learningResetAt>(state.learningResetAt||0)){
+   applyProgressReset(saved);
+   updateStorageStatus();
+ }
+ else applyStoredState(saved);
 });
 rebuild();const groups=[...new Set(words.map(w=>w.group))];for(const id of ['practice-group','list-group'])for(const g of groups){const o=document.createElement('option');o.value=g;o.textContent=g;$(id).append(o)}for(let p=224;p<=250;p++){const o=document.createElement('option');o.value=p;o.textContent=`PDF ${p} 页`;$('list-page-filter').append(o)}
-const s=state.session;if(s&&Array.isArray(s.queue)&&s.queue.length&&s.queue.every(id=>byId[id])&&Number.isInteger(s.index)&&s.index>=0&&s.index<=s.queue.length&&Array.isArray(s.results)){restoreDictationSession(s)}else newSession();setText('rate-caption',state.settings.rate.toFixed(2)+'× 语速');loadVoices();if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',loadVoices);window.addEventListener('pagehide',stopAudio);save();
+if(state.session)restoreDictationSession(state.session);
+else newSession(false,{persist:false});
+syncSettings();
+updateStorageStatus();
+if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',loadVoices);
+window.addEventListener('pagehide',stopAudio);
 </script></body></html>
